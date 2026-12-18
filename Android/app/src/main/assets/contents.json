@@ -3,1374 +3,6 @@
   "ios_app_store_link": "",
   "sticker_packs": [
     {
-      "identifier": "Animals",
-      "name": "Animals",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": false,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "4.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "5.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "6.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "7.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "8.webp",
-          "emojis": [
-            "❤"
-          ]
-        }
-      ]
-    },
-    {
-      "identifier": "Cats",
-      "name": "Cats",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": false,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "4.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "5.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "6.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "7.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "8.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "9.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "10.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "11.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "12.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "13.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "14.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "15.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "16.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "17.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "18.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "19.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "20.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "21.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "22.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "23.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "24.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "25.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "26.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "27.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "28.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "29.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "30.webp",
-          "emojis": [
-            "❤"
-          ]
-        }
-      ]
-    },
-    {
-      "identifier": "Donk",
-      "name": "Donk",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": false,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "4.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "5.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "6.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "7.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "8.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "9.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "10.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "11.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "12.webp",
-          "emojis": [
-            "❤"
-          ]
-        }
-      ]
-    },
-    {
-      "identifier": "FFZ",
-      "name": "FFZ",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": false,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "4.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "5.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "6.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "7.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "8.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "9.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "10.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "11.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "12.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "13.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "14.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "15.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "16.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "17.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "18.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "19.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "20.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "21.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "22.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "23.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "24.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "25.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "26.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "27.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "28.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "29.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "30.webp",
-          "emojis": [
-            "❤"
-          ]
-        }
-      ]
-    },
-    {
-      "identifier": "Forsen",
-      "name": "Forsen",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": false,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "4.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "5.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "6.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "7.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "8.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "9.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "10.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "11.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "12.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "13.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "14.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "15.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "16.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "17.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "18.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "19.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "20.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "21.webp",
-          "emojis": [
-            "❤"
-          ]
-        }
-      ]
-    },
-    {
-      "identifier": "FFZ_Emotes_Christmas",
-      "name": "Christmas Emotes",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": false,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "4.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "5.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "6.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "7.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "8.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "9.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "10.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "11.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "12.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "13.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "14.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "15.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "16.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "17.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "18.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "19.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "20.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "21.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "22.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "23.webp",
-          "emojis": [
-            "❤"
-          ]
-        }
-      ]
-    },
-    {
-      "identifier": "Peepo",
-      "name": "Peepo",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": false,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "4.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "5.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "6.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "7.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "8.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "9.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "10.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "11.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "12.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "13.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "14.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "15.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "16.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "17.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "18.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "19.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "20.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "21.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "22.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "23.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "24.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "25.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "26.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "27.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "28.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "29.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "30.webp",
-          "emojis": [
-            "❤"
-          ]
-        }
-      ]
-    },
-    {
-      "identifier": "Pepe",
-      "name": "Pepe",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": false,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "4.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "5.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "6.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "7.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "8.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "9.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "10.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "11.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "12.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "13.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "14.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "15.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "16.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "17.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "18.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "19.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "20.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "21.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "22.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "23.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "24.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "25.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "26.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "27.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "28.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "29.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "30.webp",
-          "emojis": [
-            "❤"
-          ]
-        }
-      ]
-    },
-    {
-      "identifier": "Pepege",
-      "name": "Pepege",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": false,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "4.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "5.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "6.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "7.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "8.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "9.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "10.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "11.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "12.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "13.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "14.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "15.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "16.webp",
-          "emojis": [
-            "❤"
-          ]
-        }
-      ]
-    },
-    {
-      "identifier": "Poro",
-      "name": "Poro",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": false,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        }
-      ]
-    },
-    {
       "identifier": "Animated",
       "name": "Animated",
       "publisher": "Eduard",
@@ -1390,54 +22,6 @@
           ]
         },
         {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "4.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "5.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "6.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "7.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "8.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "9.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
           "image_file": "10.webp",
           "emojis": [
             "❤"
@@ -1496,12 +80,234 @@
           "emojis": [
             "❤"
           ]
+        },
+        {
+          "image_file": "2.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "3.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "4.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "5.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "6.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "8.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_7tv",
+      "name": "Animated_7tv",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "ALERT.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "BAND.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "BURN.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "DonoWall.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "LickYou.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Maybe.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Muted.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "SCHIZO.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Shyfingers.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Speechless.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "StocksDown.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "StocksUp.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "TWEAK.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "WeirdChamp.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "doakesSussy.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "omgBruh.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "ratJAM.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "ricardo.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "unwade.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "wait.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Aga",
+      "name": "Animated_Aga",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "agabye.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "waga.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "wagabubu.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "wagahi.webp",
+          "emojis": [
+            "❤"
+          ]
         }
       ]
     },
     {
       "identifier": "Animated_Animals",
-      "name": "Animated Animals",
+      "name": "Animated_Animals",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1519,54 +325,6 @@
           ]
         },
         {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "3.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "4.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "5.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "6.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "7.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "8.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "9.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
           "image_file": "10.webp",
           "emojis": [
             "❤"
@@ -1622,6 +380,12 @@
         },
         {
           "image_file": "19.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "2.webp",
           "emojis": [
             "❤"
           ]
@@ -1655,33 +419,6 @@
           "emojis": [
             "❤"
           ]
-        }
-      ]
-    },
-    {
-      "identifier": "Animated_DoctorD",
-      "name": "Animated DoctorD",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": true,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
-        },
-        {
-          "image_file": "2.webp",
-          "emojis": [
-            "❤"
-          ]
         },
         {
           "image_file": "3.webp",
@@ -1721,6 +458,405 @@
         },
         {
           "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Anime",
+      "name": "Animated_Anime",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "AnkhaPls.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "BocchiPossessed.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "NODDIES.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "PADORUPADORU.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "PANIC.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "RainbowPls.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "debbeddebbedeebee.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Cats",
+      "name": "Animated_Cats",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "CatSpin.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "DIESOFCRINGE.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Drink.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Evil.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "FLASHBANG.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Freaky.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "GAGAGA.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Grrrr.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "INSANECAT.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "LIZUN.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "aaaaaaaaa.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "awoo.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "catFU.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "catNerd.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "catSigh.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "catSighExplode.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "catVibe.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "catflower.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "clappi.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "cuh.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "dansi.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "ermGam.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "gok.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "happy.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "hiii.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "kittyBANGER.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "kittyJam.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "lmao.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Cats_2",
+      "name": "Animated_Cats_2",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "SNIFFA.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Tuck.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "WHAT.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "mee.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "nope.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "plinkvibe.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "skiP.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "smile.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "uia.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "uuh.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "vanish.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "wawa.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "wrrr.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "wuhJam.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Dance",
+      "name": "Animated_Dance",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "BurniceJam.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "FloppaJAM.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "belka.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "dansi.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_DoctorD",
+      "name": "Animated_DoctorD",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "1.webp",
           "emojis": [
             "❤"
           ]
@@ -1736,27 +872,6 @@
           "emojis": [
             "❤"
           ]
-        }
-      ]
-    },
-    {
-      "identifier": "Animated_Pepe",
-      "name": "Animated Pepe",
-      "publisher": "Eduard",
-      "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
-      "avoid_cache": false,
-      "publisher_email": "",
-      "publisher_website": "",
-      "privacy_policy_website": "",
-      "license_agreement_website": "",
-      "animated_sticker_pack": true,
-      "stickers": [
-        {
-          "image_file": "1.webp",
-          "emojis": [
-            "❤"
-          ]
         },
         {
           "image_file": "2.webp",
@@ -1802,6 +917,432 @@
         },
         {
           "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Dogs",
+      "name": "Animated_Dogs",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "Brows.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "PTSD.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "SCARED.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "dog.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "dogArrive.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "dogVibe.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "scawy.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Forsen",
+      "name": "Animated_Forsen",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "YESIDOTHINKSO.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "forsen.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "forsenMaxLevel.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "veryFors.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Glorp",
+      "name": "Animated_Glorp",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "glorpCheer.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "glorpDrive.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "glorpJam.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "glorpSparkle.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "glorprave.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "veryGlorp.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "walorp.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Ishowspeed",
+      "name": "Animated_Ishowspeed",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "SpeedLaugh.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "SpeedOmg.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "wideAncientSpeed.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Kpop",
+      "name": "Animated_Kpop",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "APT.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "NODDERS.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "POG.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "chaewonStepOnMe.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "clown.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "hanniBedge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "hanniJam.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "hanniPuff.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "twiceHEART.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "yvesChatting.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Lero",
+      "name": "Animated_Lero",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "67.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "fuckyoufuckyou.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "hi.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_LoL",
+      "name": "Animated_LoL",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "RIOT.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "justFF.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "missingping.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "supporthard.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Minions",
+      "name": "Animated_Minions",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "LOL.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "LOLO.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "WHAAAT.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "WOAH.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Nymn",
+      "name": "Animated_Nymn",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "NymnToneDeaf.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "hiss.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "nymnNana.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Pepe",
+      "name": "Animated_Pepe",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "1.webp",
           "emojis": [
             "❤"
           ]
@@ -1862,6 +1403,12 @@
         },
         {
           "image_file": "19.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "2.webp",
           "emojis": [
             "❤"
           ]
@@ -1901,8 +1448,2307 @@
           "emojis": [
             "❤"
           ]
+        },
+        {
+          "image_file": "3.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "4.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "5.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "6.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "8.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Pepe_2",
+      "name": "Animated_Pepe_2",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "COCKING.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "GAMBA.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Modge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "SALAMI.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Skateparkge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Smoge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "hmmMeeting.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "peepoTears.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Xdd",
+      "name": "Animated_Xdd",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "LRCheer.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "mewdd.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "xaga.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "xdd.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Xqc",
+      "name": "Animated_Xqc",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "ADHD.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "GAMBA.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "SOYSCREAM.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "ThankYou.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Animated_Yellowguy",
+      "name": "Animated_Yellowguy",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": true,
+      "stickers": [
+        {
+          "image_file": "Considering.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Nerdge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Pray.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "deal.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_7tv",
+      "name": "Static_7tv",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "Cinema.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Corncerned.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Cornsider.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "HAH.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "HOLD.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "HOLY.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "HUHH.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "KEEPGAMBLING.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "LETHIMCOOK.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "LieMeter.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "NOOOO.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "NOWAY.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "OVERWORKING.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "WHOLETHIMCOOK.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "WideDuck.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "consider.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "hesRight.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "job.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "kek.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "oh.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "ragebait.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Animals",
+      "name": "Static_Animals",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "catge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "dogge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "fishge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "horsege.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "parrotge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "ratge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "snailge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "turtlege.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Anime",
+      "name": "Static_Anime",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "AYAYA.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Anime.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "AstolfoKiss.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "BakaSign.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "GoodNight.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "SOCIETY.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "UwU.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Weebge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "frierenUwU.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "guraDum.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Cats",
+      "name": "Static_Cats",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "1.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "10.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "11.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "12.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "13.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "14.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "15.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "16.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "17.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "18.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "19.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "2.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "20.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "21.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "22.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "23.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "24.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "25.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "26.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "27.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "28.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "29.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "3.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "30.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "4.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "5.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "6.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "8.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Cats_2",
+      "name": "Static_Cats_2",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "AHHHHHH.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "FYOUcat.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "GAGAGA.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Ohno.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Pondering.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "SmugCat.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "WOULD.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Wisdom.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "bro.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "catDespair.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "catUwU.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "catnerd.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "catsittingverycomfortablebutmentallypreparingtogobackintothemines.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "oopsie.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "otag.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "qq.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "waaa.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "yonose.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Dogs",
+      "name": "Static_Dogs",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "Cooked.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "WisdomD.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "shibal.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Donk",
+      "name": "Static_Donk",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "1.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "10.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "11.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "12.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "2.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "3.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "4.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "5.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "6.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "8.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_FFZ",
+      "name": "Static_FFZ",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "1.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "10.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "11.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "12.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "13.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "14.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "15.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "16.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "17.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "18.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "19.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "2.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "20.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "21.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "22.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "23.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "24.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "25.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "26.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "27.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "28.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "29.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "3.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "30.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "4.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "5.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "6.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "8.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_FFZ_Emotes_Christmas",
+      "name": "Static_FFZ_Emotes_Christmas",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "1.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "10.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "11.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "12.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "13.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "14.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "15.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "16.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "17.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "18.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "19.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "2.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "20.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "21.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "22.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "23.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "3.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "4.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "5.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "6.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "8.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Forsen",
+      "name": "Static_Forsen",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "1.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "10.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "11.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "12.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "13.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "14.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "15.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "16.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "17.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "18.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "19.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "2.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "20.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "21.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "3.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "4.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "5.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "6.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "8.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Glorp",
+      "name": "Static_Glorp",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "blorp.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "glorp.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "glorpCozy.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "rlorp.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "ylorp.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Kpop",
+      "name": "Static_Kpop",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "GunWon.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "JennieGun.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "chuuStache.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "sybau.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "winter7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "winterFist.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_LeagueOfLegends",
+      "name": "Static_LeagueOfLegends",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "AFK.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "AHRI.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "BAIT.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "DEFEAT.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "EMILIO.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "LEAGUE.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "LeagueDespair.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "LeaguePlayers.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "LeagueTime.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "NoobGotIt.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Yasuo.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "ahrimoney.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "carryPOV.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "ok.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Peepo",
+      "name": "Static_Peepo",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "1.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "10.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "11.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "12.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "13.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "14.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "15.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "17.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "18.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "19.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "2.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "20.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "21.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "22.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "23.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "24.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "25.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "26.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "27.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "28.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "29.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "3.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "30.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "4.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "5.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "6.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "8.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "peepoBlushCoffee.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Pepe",
+      "name": "Static_Pepe",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "1.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "10.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "11.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "12.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "13.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "14.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "15.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "16.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "17.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "18.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "19.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "2.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "20.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "21.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "22.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "23.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "24.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "25.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "26.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "27.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "28.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "29.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "3.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "30.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "4.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "5.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "6.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "8.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Pepe_2",
+      "name": "Static_Pepe_2",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "Brickge.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Delusional.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "FeelsCarriedMan.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Life.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "POGGERS.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Worth.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "pepeLoser.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Pepege",
+      "name": "Static_Pepege",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "1.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "10.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "11.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "12.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "13.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "14.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "15.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "16.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "2.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "3.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "4.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "5.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "6.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "8.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "9.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Poro",
+      "name": "Static_Poro",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "1.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "2.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "3.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Xdd",
+      "name": "Static_Xdd",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "exdd.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "qxdd.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "xdd.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "xdduwu.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "xgg.webp",
+          "emojis": [
+            "❤"
+          ]
+        }
+      ]
+    },
+    {
+      "identifier": "Static_Yellowguy",
+      "name": "Static_Yellowguy",
+      "publisher": "Eduard",
+      "tray_image_file": "tray_image.png",
+      "image_data_version": "1",
+      "avoid_cache": false,
+      "publisher_email": "",
+      "publisher_website": "",
+      "privacy_policy_website": "",
+      "license_agreement_website": "",
+      "animated_sticker_pack": false,
+      "stickers": [
+        {
+          "image_file": "CAUGHT.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "Considering.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "o7.webp",
+          "emojis": [
+            "❤"
+          ]
+        },
+        {
+          "image_file": "sus.webp",
+          "emojis": [
+            "❤"
+          ]
         }
       ]
     }
   ]
 }
+
