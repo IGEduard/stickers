@@ -476,9 +476,43 @@ def bump_version(version: str) -> str:
     return str(int(version) + 1) if str(version).isdigit() else f"{version}.1"
 
 
+# Display names that a plain "underscores to spaces" rule would get wrong.
+NAME_OVERRIDES = {
+    "7tv": "7TV",
+    "FFZ_Emotes_Christmas": "FFZ Christmas",
+    "LeagueOfLegends": "League of Legends",
+    "LoL": "League of Legends",
+    "Ishowspeed": "IShowSpeed",
+    "Xqc": "xQc",
+    "Xdd": "xdd",
+    "Nymn": "NymN",
+    "Kpop": "K-pop",
+    "Yellowguy": "Yellow Guy",
+}
+
+
+def friendly_name(identifier: str) -> str:
+    """Static_Cats_2 -> "Cats 2", Animated_LoL -> "Animated League of Legends".
+    Only the shown name changes; the identifier stays, so packs already in WhatsApp are kept."""
+    if identifier == ANIMATED_PREFIX.rstrip("_"):  # the old mixed pack called just "Animated"
+        return "Animated Mix"
+    animated = identifier.startswith(ANIMATED_PREFIX)
+    base = identifier
+    for prefix in (STATIC_PREFIX, ANIMATED_PREFIX):
+        if base.startswith(prefix):
+            base = base[len(prefix):]
+            break
+    match = re.fullmatch(r"(.+?)_(\d+)", base)
+    base, number = (match.group(1), match.group(2)) if match else (base, None)
+    name = NAME_OVERRIDES.get(base, base.replace("_", " "))
+    if number:
+        name += f" {number}"
+    return f"Animated {name}" if animated else name
+
+
 def new_pack(template: dict | None, identifier: str, animated: bool) -> dict:
     pack = {k: v for k, v in (template or {}).items() if k != "stickers"}
-    pack.update(identifier=identifier, name=identifier, tray_image_file=TRAY_FILE,
+    pack.update(identifier=identifier, name=friendly_name(identifier), tray_image_file=TRAY_FILE,
                 image_data_version="1", animated_sticker_pack=animated, stickers=[])
     pack.setdefault("publisher", "Emote Stickers")
     return pack

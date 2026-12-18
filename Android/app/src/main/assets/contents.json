@@ -4,7 +4,7 @@
   "sticker_packs": [
     {
       "identifier": "Animated",
-      "name": "Animated",
+      "name": "Animated Mix",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -133,7 +133,7 @@
     },
     {
       "identifier": "Animated_7tv",
-      "name": "Animated_7tv",
+      "name": "Animated 7TV",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -268,7 +268,7 @@
     },
     {
       "identifier": "Animated_Aga",
-      "name": "Animated_Aga",
+      "name": "Animated Aga",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -307,7 +307,7 @@
     },
     {
       "identifier": "Animated_Animals",
-      "name": "Animated_Animals",
+      "name": "Animated Animals",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -466,7 +466,7 @@
     },
     {
       "identifier": "Animated_Anime",
-      "name": "Animated_Anime",
+      "name": "Animated Anime",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -523,7 +523,7 @@
     },
     {
       "identifier": "Animated_Cats",
-      "name": "Animated_Cats",
+      "name": "Animated Cats",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -706,7 +706,7 @@
     },
     {
       "identifier": "Animated_Cats_2",
-      "name": "Animated_Cats_2",
+      "name": "Animated Cats 2",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -805,7 +805,7 @@
     },
     {
       "identifier": "Animated_Dance",
-      "name": "Animated_Dance",
+      "name": "Animated Dance",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -844,7 +844,7 @@
     },
     {
       "identifier": "Animated_DoctorD",
-      "name": "Animated_DoctorD",
+      "name": "Animated DoctorD",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -925,7 +925,7 @@
     },
     {
       "identifier": "Animated_Dogs",
-      "name": "Animated_Dogs",
+      "name": "Animated Dogs",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -982,7 +982,7 @@
     },
     {
       "identifier": "Animated_Forsen",
-      "name": "Animated_Forsen",
+      "name": "Animated Forsen",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1021,7 +1021,7 @@
     },
     {
       "identifier": "Animated_Glorp",
-      "name": "Animated_Glorp",
+      "name": "Animated Glorp",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1078,7 +1078,7 @@
     },
     {
       "identifier": "Animated_Ishowspeed",
-      "name": "Animated_Ishowspeed",
+      "name": "Animated IShowSpeed",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1111,7 +1111,7 @@
     },
     {
       "identifier": "Animated_Kpop",
-      "name": "Animated_Kpop",
+      "name": "Animated K-pop",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1186,7 +1186,7 @@
     },
     {
       "identifier": "Animated_Lero",
-      "name": "Animated_Lero",
+      "name": "Animated Lero",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1219,7 +1219,7 @@
     },
     {
       "identifier": "Animated_LoL",
-      "name": "Animated_LoL",
+      "name": "Animated League of Legends",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1258,7 +1258,7 @@
     },
     {
       "identifier": "Animated_Minions",
-      "name": "Animated_Minions",
+      "name": "Animated Minions",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1297,7 +1297,7 @@
     },
     {
       "identifier": "Animated_Nymn",
-      "name": "Animated_Nymn",
+      "name": "Animated NymN",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1330,7 +1330,7 @@
     },
     {
       "identifier": "Animated_Pepe",
-      "name": "Animated_Pepe",
+      "name": "Animated Pepe",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1495,7 +1495,7 @@
     },
     {
       "identifier": "Animated_Pepe_2",
-      "name": "Animated_Pepe_2",
+      "name": "Animated Pepe 2",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1558,7 +1558,7 @@
     },
     {
       "identifier": "Animated_Xdd",
-      "name": "Animated_Xdd",
+      "name": "Animated xdd",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1597,7 +1597,7 @@
     },
     {
       "identifier": "Animated_Xqc",
-      "name": "Animated_Xqc",
+      "name": "Animated xQc",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1636,7 +1636,7 @@
     },
     {
       "identifier": "Animated_Yellowguy",
-      "name": "Animated_Yellowguy",
+      "name": "Animated Yellow Guy",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1675,7 +1675,7 @@
     },
     {
       "identifier": "Static_7tv",
-      "name": "Static_7tv",
+      "name": "7TV",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1816,7 +1816,7 @@
     },
     {
       "identifier": "Static_Animals",
-      "name": "Static_Animals",
+      "name": "Animals",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1879,7 +1879,7 @@
     },
     {
       "identifier": "Static_Anime",
-      "name": "Static_Anime",
+      "name": "Anime",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -1954,7 +1954,7 @@
     },
     {
       "identifier": "Static_Cats",
-      "name": "Static_Cats",
+      "name": "Cats",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -2149,7 +2149,7 @@
     },
     {
       "identifier": "Static_Cats_2",
-      "name": "Static_Cats_2",
+      "name": "Cats 2",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -2272,7 +2272,7 @@
     },
     {
       "identifier": "Static_Dogs",
-      "name": "Static_Dogs",
+      "name": "Dogs",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -2305,7 +2305,7 @@
     },
     {
       "identifier": "Static_Donk",
-      "name": "Static_Donk",
+      "name": "Donk",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -2392,7 +2392,7 @@
     },
     {
       "identifier": "Static_FFZ",
-      "name": "Static_FFZ",
+      "name": "FFZ",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -2587,7 +2587,7 @@
     },
     {
       "identifier": "Static_FFZ_Emotes_Christmas",
-      "name": "Static_FFZ_Emotes_Christmas",
+      "name": "FFZ Christmas",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -2740,7 +2740,7 @@
     },
     {
       "identifier": "Static_Forsen",
-      "name": "Static_Forsen",
+      "name": "Forsen",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -2881,7 +2881,7 @@
     },
     {
       "identifier": "Static_Glorp",
-      "name": "Static_Glorp",
+      "name": "Glorp",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -2926,7 +2926,7 @@
     },
     {
       "identifier": "Static_Kpop",
-      "name": "Static_Kpop",
+      "name": "K-pop",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -2977,7 +2977,7 @@
     },
     {
       "identifier": "Static_LeagueOfLegends",
-      "name": "Static_LeagueOfLegends",
+      "name": "League of Legends",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -3076,7 +3076,7 @@
     },
     {
       "identifier": "Static_Peepo",
-      "name": "Static_Peepo",
+      "name": "Peepo",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -3271,7 +3271,7 @@
     },
     {
       "identifier": "Static_Pepe",
-      "name": "Static_Pepe",
+      "name": "Pepe",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -3466,7 +3466,7 @@
     },
     {
       "identifier": "Static_Pepe_2",
-      "name": "Static_Pepe_2",
+      "name": "Pepe 2",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -3523,7 +3523,7 @@
     },
     {
       "identifier": "Static_Pepege",
-      "name": "Static_Pepege",
+      "name": "Pepege",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -3634,7 +3634,7 @@
     },
     {
       "identifier": "Static_Poro",
-      "name": "Static_Poro",
+      "name": "Poro",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -3667,7 +3667,7 @@
     },
     {
       "identifier": "Static_Xdd",
-      "name": "Static_Xdd",
+      "name": "xdd",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
@@ -3712,7 +3712,7 @@
     },
     {
       "identifier": "Static_Yellowguy",
-      "name": "Static_Yellowguy",
+      "name": "Yellow Guy",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
       "image_data_version": "1",
