@@ -1,0 +1,95 @@
+# 7TV → pachete de stickere WhatsApp
+
+`7tv_pack.py` ia emote-uri de pe [7tv.app](https://7tv.app/emotes), le convertește
+după regulile WhatsApp și le pune direct în aplicație
+(`Android/app/src/main/assets/<pachet>/` + `contents.json`).
+
+Folderul `tools/` nu intră în APK; în APK intră doar `Android/app/src/main/assets`.
+
+## Instalare (o singură dată)
+
+```powershell
+pip install -r tools/requirements.txt
+```
+
+Nu mai e nevoie de ffmpeg sau de pluginul AVIF: tool-ul descarcă varianta WebP de pe CDN-ul 7TV.
+
+## Cum arată link-urile
+
+| Ce copiezi din browser | Exemplu |
+| --- | --- |
+| Pagina unui emote | `https://7tv.app/emotes/01F6MQ33FG000FFJ97ZB8MWV52` |
+| Pagina unui set de emote-uri (tot setul) | `https://7tv.app/emote-sets/01JH0VF0VXCK1WM83GC8WFMCDR` |
+| Doar ID-ul | `01F6MQ33FG000FFJ97ZB8MWV52` |
+| Link direct de pe CDN | `https://cdn.7tv.app/emote/01F6MQ33FG000FFJ97ZB8MWV52/4x.webp` |
+
+ID-ul e partea de 26 de caractere de la final. Pe 7tv.app deschizi emote-ul și copiezi adresa din bara browserului.
+
+## Fișierul cu link-uri
+
+Copiază `tools/emotes.example.txt` în `tools/emotes.txt` (e ignorat de git) și completează:
+
+```text
+[Cats]
+https://7tv.app/emotes/01F6MQ33FG000FFJ97ZB8MWV52
+https://7tv.app/emotes/01F6NACCD80006SZ7ZW5FMWKWK 🙏 😇
+https://7tv.app/emotes/01F6NACCD80006SZ7ZW5FMWKWK name=PraygeCat
+
+[Pepe]
+https://7tv.app/emotes/...
+```
+
+- `[Cats]` e pachetul. Emote-urile statice merg în `Static_Cats`, cele animate în `Animated_Cats`.
+  Tool-ul decide singur ce e static și ce e animat.
+- Dacă pachetul există, emote-urile se adaugă la final și `image_data_version` crește automat,
+  ca WhatsApp să reîncarce pachetul.
+- Dacă pachetul are 30 de stickere, continuă în `Static_Cats_2`, `Static_Cats_3` etc.
+- Un pachet nou se creează doar cu minim 3 stickere (cerință WhatsApp). Iconița pachetului
+  (`tray_image.png`, 96×96) se face din primul sticker.
+- După link poți pune până la 3 emoji. Dacă nu pui, tool-ul le ghicește din numele emote-ului
+  (`catJAM` → 💃 🐱, `pepeLaugh` → 😂 🐸).
+- `name=AltNume` schimbă numele fișierului. E util când există deja un sticker cu același nume.
+- Emote-urile care există deja în pachet sunt sărite înainte de descărcare. Poți păstra un singur
+  fișier, în care adaugi link-uri noi și îl rulezi din nou: se procesează doar cele noi.
+
+## Comenzi
+
+```powershell
+# Adaugă tot ce e în fișier
+python tools/7tv_pack.py add tools/emotes.txt
+
+# Doar previzualizare: fișierele ajung în tools/output, assets rămân neatinse
+python tools/7tv_pack.py add tools/emotes.txt --dry-run
+
+# Câteva link-uri direct din linia de comandă
+python tools/7tv_pack.py add --pack Cats https://7tv.app/emotes/01F6MQ33FG000FFJ97ZB8MWV52
+
+# Verifică toate pachetele după regulile WhatsApp
+python tools/7tv_pack.py validate
+```
+
+Opțiuni pentru `add`:
+
+| Opțiune | Ce face |
+| --- | --- |
+| `--dry-run` | Doar previzualizare, fără să modifice assets. |
+| `--jobs N` | Câte conversii rulează în paralel. Implicit, câte nuclee are procesorul. |
+| `--margin N` | Marginea transparentă în jurul emote-ului, în pixeli. Implicit 16. |
+| `--no-crop` | Nu taie marginile transparente ale emote-ului înainte de mărire. |
+
+După `add`, rulează aplicația și crește `versionCode`/`versionName` în
+`Android/app/build.gradle` înainte de un release nou.
+
+## Ce face conversia
+
+- Descarcă `4x.webp` (128 px, cea mai mare rezoluție de pe 7TV) în paralel și îl păstrează în
+  `tools/.cache`, ca rulările următoare să nu mai descarce nimic.
+- Taie marginile transparente, mărește emote-ul la 512×512 și îl centrează, cu 16 px margine.
+- **Static:** WebP de maxim 100 KB.
+- **Animat:** WebP de maxim 500 KB, cadre de minim 8 ms, maxim 10 s.
+  - Calitatea se caută binar, în loc să încerce toate valorile pe rând.
+  - Dacă nu încape, păstrează 1 din 2 (sau 3, 4) cadre. Viteza animației rămâne aceeași.
+- Rulează conversiile pe toate nucleele, apoi validează pachetele atinse.
+  Ca reper: 47 de emote-uri (25 animate) au durat ~30 s pe 12 nuclee.
+
+Limită: 7TV oferă maxim 128 px, așa că stickerele sunt mărite de 4 ori și pot fi ușor neclare.

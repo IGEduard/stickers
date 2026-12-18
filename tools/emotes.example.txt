@@ -1,0 +1,16 @@
+# Copiază fișierul (ex. emotes.txt), pune link-urile și rulează:
+#   python tools/7tv_pack.py add tools/emotes.txt
+#
+# [Nume]  = pachetul. Emote-urile statice merg în Static_Nume, cele animate în
+#           Animated_Nume. Dacă pachetul e plin (30), continuă în Nume_2, Nume_3...
+# Un link pe linie. Opțional, după link: până la 3 emoji și/sau name=AltNume.
+# Liniile care încep cu # sunt ignorate.
+
+[Cats]
+https://7tv.app/emotes/01F6MQ33FG000FFJ97ZB8MWV52
+https://7tv.app/emotes/01F6NACCD80006SZ7ZW5FMWKWK 🙏 😇
+
+# Un set întreg de emote-uri (link-ul paginii setului pe 7tv.app).
+# Exemplu: setul global de Crăciun al 7TV.
+# [Christmas]
+# https://7tv.app/emote-sets/01JH0VF0VXCK1WM83GC8WFMCDR
