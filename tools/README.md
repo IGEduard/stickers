@@ -66,6 +66,13 @@ python tools/7tv_pack.py add --pack Cats https://7tv.app/emotes/01F6MQ33FG000FFJ
 
 # Verifică toate pachetele după regulile WhatsApp
 python tools/7tv_pack.py validate
+
+# Recomprimă stickerele existente, ca aplicația să fie mai mică
+python tools/7tv_pack.py optimize
+
+# Doar arată cât s-ar câștiga, sau doar pentru câteva pachete
+python tools/7tv_pack.py optimize --dry-run
+python tools/7tv_pack.py optimize Animated_Cats Static_Cats
 ```
 
 Opțiuni pentru `add`:
@@ -85,11 +92,27 @@ După `add`, rulează aplicația și crește `versionCode`/`versionName` în
 - Descarcă `4x.webp` (128 px, cea mai mare rezoluție de pe 7TV) în paralel și îl păstrează în
   `tools/.cache`, ca rulările următoare să nu mai descarce nimic.
 - Taie marginile transparente, mărește emote-ul la 512×512 și îl centrează, cu 16 px margine.
-- **Static:** WebP de maxim 100 KB.
+- Țintește calitatea la care stickerul arată la fel, nu calitatea maximă care încape în limita
+  WhatsApp. Stickerele se văd mici, iar fiecare KB ajunge în download-ul aplicației.
+- **Static:** WebP la calitate 75 (mai mică doar dacă nu încape în 100 KB).
 - **Animat:** WebP de maxim 500 KB, cadre de minim 8 ms, maxim 10 s.
-  - Calitatea se caută binar, în loc să încerce toate valorile pe rând.
-  - Dacă nu încape, păstrează 1 din 2 (sau 3, 4) cadre. Viteza animației rămâne aceeași.
+  - Calitate între 35 și 50, căutată binar, în loc să încerce toate valorile pe rând.
+  - Animațiile mai rapide de ~33 cadre/s păstrează 1 din 2 cadre (rămân la minim 16 cadre/s).
+  - Dacă tot nu încape, păstrează 1 din 2 (sau 3, 4) cadre. Viteza animației rămâne aceeași.
 - Rulează conversiile pe toate nucleele, apoi validează pachetele atinse.
   Ca reper: 47 de emote-uri (25 animate) au durat ~30 s pe 12 nuclee.
 
 Limită: 7TV oferă maxim 128 px, așa că stickerele sunt mărite de 4 ori și pot fi ușor neclare.
+
+## Ce face `optimize`
+
+Recomprimă stickerele care sunt deja în aplicație, de exemplu pe cele făcute înainte de setările
+de mai sus.
+
+- Încearcă mai multe calități, de la mică la mare, și o alege pe cea mai mică la care stickerul
+  arată la fel. Diferența față de fișierul curent se măsoară doar pe pixelii vizibili: minim 39 dB
+  PSNR pe cel mai slab dintre 8 cadre verificate.
+- Animațiile mai rapide de ~33 cadre/s păstrează 1 din 2 cadre, ca la conversie.
+- Un fișier se înlocuiește doar dacă iese cu cel puțin 10% mai mic. Altfel rămâne neatins.
+- La final validează pachetele. Originalele rămân în istoricul git.
+- `image_data_version` nu se schimbă: cine are deja pachetul în WhatsApp îl păstrează așa cum e.

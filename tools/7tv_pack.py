@@ -9,6 +9,7 @@ Android/app/src/main/assets/<Static_|Animated_><Pack>/ and updates contents.json
     python tools/7tv_pack.py add tools/emotes.txt
     python tools/7tv_pack.py add --pack Cats https://7tv.app/emotes/01F6MQ33FG000FFJ97ZB8MWV52
     python tools/7tv_pack.py validate
+    python tools/7tv_pack.py optimize
 
 Only dependency: Pillow (pip install -r tools/requirements.txt).
 See tools/README.md for the links file format.
@@ -22,6 +23,7 @@ import json
 import math
 import os
 import re
+import statistics
 import struct
 import sys
 import time
@@ -30,7 +32,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 
 # WhatsApp limits: https://github.com/WhatsApp/stickers/tree/main/Android
 STICKER_PX = 512
@@ -326,21 +328,39 @@ def fit(frames: list[Image.Image], margin: int, crop: bool) -> list[Image.Image]
     return out
 
 
+# WhatsApp allows 100 KB per static and 500 KB per animated sticker, but stickers are shown
+# small and look the same well below that, while every byte ends up in the app download.
+# So quality starts at "looks the same" instead of "the most that fits".
+STATIC_QUALITIES = (75, 65, 50, 35, 20)
+
+
+def save_static(img: Image.Image, quality: int, method: int = 4) -> bytes:
+    buf = io.BytesIO()
+    img.save(buf, "WEBP", quality=quality, method=method,
+             alpha_quality=min(100, max(50, quality + 15)))
+    return buf.getvalue()
+
+
 def encode_static(img: Image.Image) -> tuple[bytes, int]:
     # method=4 gives the same size as method=6 here, about 40x faster.
-    for q in (92, 85, 75, 65, 50, 35, 20):
-        buf = io.BytesIO()
-        img.save(buf, "WEBP", quality=q, method=4)
-        if buf.tell() <= STATIC_MAX_BYTES:
-            return buf.getvalue(), q
+    for q in STATIC_QUALITIES:
+        data = save_static(img, q)
+        if len(data) <= STATIC_MAX_BYTES:
+            return data, q
     raise ValueError("nu încape în 100 KB nici la calitate 20")
 
 
 # Quality search uses a faster encoder setting; the final file uses a slower one,
 # which is a few percent smaller, so whatever fit during the search still fits.
 SEARCH_METHOD, FINAL_METHOD = 2, 4
-QUALITY_MIN, QUALITY_FLOOR, QUALITY_MAX = 35, 5, 85
+QUALITY_MIN, QUALITY_FLOOR, QUALITY_MAX = 35, 5, 50
 MAX_STEP = 8
+# Animations faster than ~33 fps keep every second frame; they still play at 16 fps or more.
+FAST_FRAME_MS = 30
+
+
+def is_fast(durations: list[int]) -> bool:
+    return len(durations) >= 4 and statistics.median(durations) <= FAST_FRAME_MS
 
 
 def save_animation(frames, durations, quality: int, method: int = FINAL_METHOD) -> bytes:
@@ -382,7 +402,7 @@ def decimate(frames, durations, step: int):
 
 def encode_animated(frames, durations) -> tuple[bytes, int, int, int]:
     """Returns (webp, quality, step, frame count). Prefers dropping frames over very low quality."""
-    step = 1
+    step = 2 if is_fast(durations) else 1
     while step <= MAX_STEP:
         f, d = decimate(frames, durations, step)
         if len(f) < 2:
@@ -433,6 +453,71 @@ def convert_job(data: bytes, margin: int, crop: bool) -> dict:
         info = f"static  q={quality}"
     return {"webp": webp, "tray": make_tray(frames[0]), "animated": animated, "info": info,
             "seconds": time.perf_counter() - t0}
+
+
+# Re-encoding a sticker that is already lossy adds a little more loss, so every candidate is
+# compared with the current file and the smallest one that still looks the same wins.
+OPTIMIZE_STATIC_QUALITIES = (50, 60, 70, 80)
+# The high ones matter for fast animations: with half the frames they still come out smaller.
+OPTIMIZE_ANIMATED_QUALITIES = (40, 50, 60, 75, 90)
+OPTIMIZE_MIN_PSNR = 39.0   # dB, worst checked frame; above ~40 dB the difference is not visible
+OPTIMIZE_MIN_GAIN = 0.10   # keep the current file unless the new one is at least 10% smaller
+OPTIMIZE_CHECK_FRAMES = 8
+
+
+def psnr(a: Image.Image, b: Image.Image) -> float:
+    """PSNR of two RGBA frames as they look on a grey background, so transparency counts too.
+    Only pixels visible in either frame count: the empty margin would otherwise hide the loss."""
+    a, b = a.convert("RGBA"), b.convert("RGBA")
+    mask = ImageChops.lighter(a.getchannel("A"), b.getchannel("A")).point(lambda v: 255 if v else 0)
+    if not mask.getbbox():
+        return 99.0
+    bg = Image.new("RGBA", a.size, (128, 128, 128, 255))
+    a = Image.alpha_composite(bg, a).convert("RGB")
+    b = Image.alpha_composite(bg, b).convert("RGB")
+    mse = sum(r * r for r in ImageStat.Stat(ImageChops.difference(a, b), mask).rms) / 3
+    return 99.0 if mse == 0 else 10 * math.log10(255 * 255 / mse)
+
+
+def frame_at(starts: list[int], t: int) -> int:
+    """Index of the frame showing at time t, given each frame's start time."""
+    i = 0
+    while i + 1 < len(starts) and starts[i + 1] <= t:
+        i += 1
+    return i
+
+
+def worst_psnr(ref, ref_durations, data: bytes) -> float:
+    """Lowest PSNR over a few frames spread across the animation, matched by time.
+    The encoder may merge identical frames, so frames are matched by timestamp, not index."""
+    new, new_durations = decode(data)
+    ref_starts = [sum(ref_durations[:i]) for i in range(len(ref))]
+    new_starts = [sum(new_durations[:i]) for i in range(len(new))]
+    n = min(OPTIMIZE_CHECK_FRAMES, len(ref))
+    picks = sorted({round(k * (len(ref) - 1) / max(1, n - 1)) for k in range(n)})
+    return min(psnr(ref[i], new[frame_at(new_starts, ref_starts[i])]) for i in picks)
+
+
+def optimize_job(data: bytes, animated: bool) -> dict:
+    """Re-encodes one bundled sticker. "webp" is None when the current file should stay."""
+    t0 = time.perf_counter()
+    frames, durations = decode(data)
+    step = 2 if animated and is_fast(durations) else 1
+    frames, durations = decimate(frames, durations, step)
+    result = {"webp": None, "old": len(data), "new": len(data), "quality": None, "step": step,
+              "psnr": None, "seconds": 0.0}
+    limit = len(data) * (1 - OPTIMIZE_MIN_GAIN)
+    for q in OPTIMIZE_ANIMATED_QUALITIES if animated else OPTIMIZE_STATIC_QUALITIES:
+        new = save_animation(frames, durations, q) if animated else save_static(frames[0], q, method=6)
+        if len(new) > limit:
+            break  # higher quality only gets bigger
+        score = worst_psnr(frames, durations, new)
+        if score >= OPTIMIZE_MIN_PSNR:
+            if not animated or len(webp_frame_durations(new)) >= 2:
+                result.update(webp=new, new=len(new), quality=q, psnr=score)
+            break
+    result["seconds"] = time.perf_counter() - t0
+    return result
 
 
 # --------------------------------------------------------------------------- packs
@@ -798,6 +883,70 @@ def cmd_validate(args) -> int:
     return 1 if errors else 0
 
 
+def cmd_optimize(args) -> int:
+    t0 = time.perf_counter()
+    assets = Path(args.assets)
+    contents, _ = load_contents(assets)
+    known = {p["identifier"] for p in contents["sticker_packs"]}
+    unknown = [p for p in args.packs if p not in known]
+    if unknown:
+        raise ValueError(f"pachete inexistente: {', '.join(unknown)}")
+    todo = []
+    for p in contents["sticker_packs"]:
+        if args.packs and p["identifier"] not in args.packs:
+            continue
+        animated = bool(p.get("animated_sticker_pack"))
+        todo += [(p["identifier"], assets / p["identifier"] / s["image_file"], animated) for s in p["stickers"]]
+    # Biggest first, so the slow animations don't end up alone at the end.
+    todo.sort(key=lambda item: item[1].stat().st_size, reverse=True)
+
+    jobs = max(1, min(args.jobs, len(todo)))
+    log(f"Recomprim {len(todo)} stickere pe {jobs} procese...")
+    totals = {False: [0, 0, 0], True: [0, 0, 0]}  # animated -> [before, after, changed]
+    with cf.ProcessPoolExecutor(jobs) as pool:
+        futures = {pool.submit(optimize_job, path.read_bytes(), animated): (pid, path, animated)
+                   for pid, path, animated in todo}
+        for i, fut in enumerate(cf.as_completed(futures), 1):
+            pid, path, animated = futures[fut]
+            name = f"{pid}/{path.name}"
+            try:
+                r = fut.result()
+            except Exception as ex:  # noqa: BLE001 - keep the file, go on with the others
+                log(f"  [{i}/{len(futures)}] EROARE {name}: {ex}")
+                r = {"webp": None, "old": path.stat().st_size, "new": path.stat().st_size}
+            t = totals[animated]
+            t[0] += r["old"]
+            t[1] += r["new"]
+            if r["webp"] is None:
+                log(f"  [{i}/{len(futures)}] {name:<44} {r['old'] // 1024:>4} KB  păstrat")
+                continue
+            t[2] += 1
+            if not args.dry_run:
+                path.write_bytes(r["webp"])
+            frames = "  (1 din 2 cadre)" if r["step"] > 1 else ""
+            log(f"  [{i}/{len(futures)}] {name:<44} {r['old'] // 1024:>4} -> {r['new'] // 1024:>4} KB"
+                f"  q={r['quality']}  {r['psnr']:.1f} dB{frames}  {r['seconds']:.1f}s")
+
+    log("")
+    for animated, label in ((False, "statice"), (True, "animate")):
+        before, after, changed = totals[animated]
+        if before:
+            log(f"{label:<8} {before / 1e6:6.2f} MB -> {after / 1e6:6.2f} MB "
+                f"({100 * (1 - after / before):.0f}% mai mic, {changed} fișiere recomprimate)")
+    before = sum(t[0] for t in totals.values())
+    after = sum(t[1] for t in totals.values())
+    log(f"total    {before / 1e6:6.2f} MB -> {after / 1e6:6.2f} MB")
+    if args.dry_run:
+        log("--dry-run: nu am modificat nimic.")
+    else:
+        errors, _ = validate(assets, only=set(args.packs) or None)
+        for err in errors:
+            log(f"  EROARE validare: {err}")
+        log(f"Validare: {len(errors)} erori.")
+    log(f"Gata în {time.perf_counter() - t0:.1f}s.")
+    return 0
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -816,6 +965,12 @@ def main() -> int:
 
     val = sub.add_parser("validate", help="verifică toate pachetele după regulile WhatsApp")
     val.set_defaults(func=cmd_validate)
+
+    opt = sub.add_parser("optimize", help="recomprimă stickerele existente, ca aplicația să fie mai mică")
+    opt.add_argument("packs", nargs="*", help="doar aceste pachete (implicit toate)")
+    opt.add_argument("--dry-run", action="store_true", help="doar arată cât s-ar câștiga, fără să modifici assets")
+    opt.add_argument("--jobs", type=int, default=os.cpu_count() or 4, help="procese în paralel")
+    opt.set_defaults(func=cmd_optimize)
 
     args = parser.parse_args()
     try:
