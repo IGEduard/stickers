@@ -41,4 +41,15 @@
 	<string name="sticker_pack_animation_indicator">Pachet de stickere animate</string>
 	<!-- text we display at the end of sticker pack details page showing that users can tap sticker to see bigger version -->
 	<string name="sticker_pack_details_tap_to_preview">Atingeți un sticker pentru a‑l previzualiza</string>
+    <string name="filter_all">Toate</string>
+    <string name="filter_static">Statice</string>
+    <string name="filter_animated">Animate</string>
+    <string name="search_packs">Caută pachete</string>
+    <string name="no_packs_found">Niciun pachet găsit</string>
+    <plurals name="sticker_count">
+        <item quantity="one">%d sticker</item>
+        <item quantity="few">%d stickere</item>
+        <item quantity="other">%d de stickere</item>
+    </plurals>
+    <string name="pack_added_content_description">Pachetul e deja adăugat în WhatsApp</string>
 </resources>

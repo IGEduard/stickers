@@ -64,9 +64,10 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
         View itemView = layoutInflater.inflate(R.layout.sticker_image_item, viewGroup, false);
         StickerPreviewViewHolder vh = new StickerPreviewViewHolder(itemView);
 
+        // The cell fills its grid column so the stickers are spread evenly across the row.
         ViewGroup.LayoutParams layoutParams = vh.stickerPreviewView.getLayoutParams();
         layoutParams.height = cellSize;
-        layoutParams.width = cellSize;
+        layoutParams.width = ViewGroup.LayoutParams.MATCH_PARENT;
         vh.stickerPreviewView.setLayoutParams(layoutParams);
         vh.stickerPreviewView.setPadding(cellPadding, cellPadding, cellPadding, cellPadding);
 
@@ -76,9 +77,11 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
     @Override
     public void onBindViewHolder(@NonNull final StickerPreviewViewHolder stickerPreviewViewHolder, final int i) {
         Sticker sticker = getItem(i);
-        stickerPreviewViewHolder.stickerPreviewView.setImageResource(errorResource);
-        stickerPreviewViewHolder.stickerPreviewView.setImageURI(StickerPackLoader.getStickerAssetUri(stickerPack.identifier, sticker.imageFileName));
-        stickerPreviewViewHolder.stickerPreviewView.setOnClickListener(v -> expandPreview(i, stickerPreviewViewHolder.stickerPreviewView));
+        // Decoded at cell size; animated stickers play right in the grid.
+        StickerImageLoader.load(stickerPreviewViewHolder.stickerPreviewView,
+                StickerPackLoader.getStickerAssetUri(stickerPack.identifier, sticker.imageFileName),
+                cellSize - 2 * cellPadding, stickerPack.animatedStickerPack);
+        stickerPreviewViewHolder.stickerPreviewView.setOnClickListener(v -> expandPreview(stickerPreviewViewHolder.getBindingAdapterPosition(), stickerPreviewViewHolder.stickerPreviewView));
     }
 
     @Override
@@ -163,6 +166,9 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
     }
 
     private void expandPreview(int position, View clickedStickerPreview) {
+        if (position == RecyclerView.NO_POSITION) {
+            return;
+        }
         if (isStickerPreviewExpanded()) {
             hideExpandedStickerPreview();
             return;
@@ -175,9 +181,9 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
             final Uri stickerAssetUri = StickerPackLoader.getStickerAssetUri(stickerPack.identifier, getItem(position).imageFileName);
             DraweeController controller = Fresco.newDraweeControllerBuilder()
                     .setUri(stickerAssetUri)
+                    .setOldController(expandedStickerPreview.getController())
                     .setAutoPlayAnimations(true)
                     .build();
-            expandedStickerPreview.setImageResource(errorResource);
             expandedStickerPreview.setController(controller);
 
             expandedStickerPreview.setVisibility(View.VISIBLE);

@@ -12,32 +12,40 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.Menu;
+import android.view.View;
 import android.view.ViewTreeObserver;
 
-import androidx.appcompat.widget.Toolbar;
+import androidx.appcompat.widget.SearchView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
-import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.chip.ChipGroup;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-
 
 public class StickerPackListActivity extends AddStickerPackActivity {
     public static final String EXTRA_STICKER_PACK_LIST_DATA = "sticker_pack_list";
-    private static final int STICKER_PREVIEW_DISPLAY_LIMIT = 5;
+    private static final int STICKER_PREVIEW_DISPLAY_LIMIT = 6;
+    private static final String STATE_QUERY = "query";
+
     private LinearLayoutManager packLayoutManager;
     private RecyclerView packRecyclerView;
+    private View emptyView;
+    private ChipGroup filterChips;
     private StickerPackListAdapter allStickerPacksListAdapter;
     private ArrayList<StickerPack> stickerPackList;
+    private String query = "";
 
-    private final Executor executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final Handler handler = new Handler(Looper.getMainLooper());
 
     @Override
@@ -45,19 +53,22 @@ public class StickerPackListActivity extends AddStickerPackActivity {
         super.onCreate(savedInstanceState);
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_sticker_pack_list);
-        Toolbar toolbar = findViewById(R.id.toolbar);
+        MaterialToolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         packRecyclerView = findViewById(R.id.sticker_pack_list);
+        emptyView = findViewById(R.id.empty_view);
+        filterChips = findViewById(R.id.filter_chips);
 
-        ViewCompat.setOnApplyWindowInsetsListener(toolbar, (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
+        // Edge to edge: the app bar pads itself below the status bar, the list scrolls behind the navigation bar.
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.app_bar), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, bars.top, bars.right, 0);
             return insets;
         });
-
+        final int listPaddingBottom = packRecyclerView.getPaddingBottom();
         ViewCompat.setOnApplyWindowInsetsListener(packRecyclerView, (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(0, 0, 0, systemBars.bottom);
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, v.getPaddingTop(), bars.right, listPaddingBottom + bars.bottom);
             return insets;
         });
 
@@ -66,10 +77,59 @@ public class StickerPackListActivity extends AddStickerPackActivity {
         } else {
             stickerPackList = getIntent().getParcelableArrayListExtra(EXTRA_STICKER_PACK_LIST_DATA);
         }
+        if (savedInstanceState != null) {
+            query = savedInstanceState.getString(STATE_QUERY, "");
+        }
         showStickerPackList(stickerPackList);
+        filterChips.setOnCheckedStateChangeListener((group, checkedIds) -> applyFilter());
+        applyFilter();
         if (getSupportActionBar() != null) {
             getSupportActionBar().setTitle(getResources().getQuantityString(R.plurals.title_activity_sticker_packs_list, stickerPackList.size()));
         }
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.pack_list, menu);
+        final SearchView searchView = (SearchView) menu.findItem(R.id.action_search).getActionView();
+        if (searchView != null) {
+            searchView.setQueryHint(getString(R.string.search_packs));
+            searchView.setMaxWidth(Integer.MAX_VALUE);
+            if (!query.isEmpty()) {
+                menu.findItem(R.id.action_search).expandActionView();
+                searchView.setQuery(query, false);
+            }
+            searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+                @Override
+                public boolean onQueryTextSubmit(String text) {
+                    searchView.clearFocus();
+                    return true;
+                }
+
+                @Override
+                public boolean onQueryTextChange(String text) {
+                    query = text;
+                    applyFilter();
+                    return true;
+                }
+            });
+        }
+        return true;
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putString(STATE_QUERY, query);
+    }
+
+    private void applyFilter() {
+        final int checked = filterChips.getCheckedChipId();
+        final int type = checked == R.id.filter_static ? StickerPackListAdapter.FILTER_STATIC
+                : checked == R.id.filter_animated ? StickerPackListAdapter.FILTER_ANIMATED
+                : StickerPackListAdapter.FILTER_ALL;
+        allStickerPacksListAdapter.filter(query, type);
+        emptyView.setVisibility(allStickerPacksListAdapter.getItemCount() == 0 ? View.VISIBLE : View.GONE);
     }
 
     @Override
@@ -78,15 +138,29 @@ public class StickerPackListActivity extends AddStickerPackActivity {
         checkWhiteListStatus(stickerPackList);
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdownNow();
+    }
+
+    /** Asks WhatsApp which packs are added and refreshes only the rows whose state changed. */
     private void checkWhiteListStatus(List<StickerPack> stickerPackList) {
         executor.execute(() -> {
-            for (StickerPack stickerPack : stickerPackList) {
-                stickerPack.setIsWhitelisted(WhitelistCheck.isWhitelisted(StickerPackListActivity.this, stickerPack.identifier));
+            final boolean[] whitelisted = new boolean[stickerPackList.size()];
+            for (int i = 0; i < whitelisted.length; i++) {
+                whitelisted[i] = WhitelistCheck.isWhitelisted(StickerPackListActivity.this, stickerPackList.get(i).identifier);
             }
             handler.post(() -> {
-                if (allStickerPacksListAdapter != null) {
-                    allStickerPacksListAdapter.setStickerPackList(stickerPackList);
-                    allStickerPacksListAdapter.notifyDataSetChanged();
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                for (int i = 0; i < whitelisted.length; i++) {
+                    final StickerPack pack = stickerPackList.get(i);
+                    if (pack.getIsWhitelisted() != whitelisted[i]) {
+                        pack.setIsWhitelisted(whitelisted[i]);
+                        allStickerPacksListAdapter.notifyAddStateChanged(pack);
+                    }
                 }
             });
         });
@@ -94,37 +168,36 @@ public class StickerPackListActivity extends AddStickerPackActivity {
 
     private void showStickerPackList(List<StickerPack> stickerPackList) {
         allStickerPacksListAdapter = new StickerPackListAdapter(stickerPackList, onAddButtonClickedListener);
-        packRecyclerView.setAdapter(allStickerPacksListAdapter);
         packLayoutManager = new LinearLayoutManager(this);
-        DividerItemDecoration dividerItemDecoration = new DividerItemDecoration(
-                packRecyclerView.getContext(),
-                packLayoutManager.getOrientation()
-        );
-        packRecyclerView.addItemDecoration(dividerItemDecoration);
         packRecyclerView.setLayoutManager(packLayoutManager);
+        packRecyclerView.setHasFixedSize(true);
+        packRecyclerView.setAdapter(allStickerPacksListAdapter);
         packRecyclerView.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
             @Override
             public void onGlobalLayout() {
-                recalculateColumnCount();
-                packRecyclerView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                if (recalculateColumnCount()) {
+                    packRecyclerView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                }
             }
         });
     }
 
-
     private final StickerPackListAdapter.OnAddButtonClickedListener onAddButtonClickedListener = pack -> addStickerPackToWhatsApp(pack.identifier, pack.name);
 
-
-    private void recalculateColumnCount() {
+    /** Fits as many previews as the row width allows, evenly spaced. Returns false until a row is laid out. */
+    private boolean recalculateColumnCount() {
         final int previewSize = getResources().getDimensionPixelSize(R.dimen.sticker_pack_list_item_preview_image_size);
-        int firstVisibleItemPosition = packLayoutManager.findFirstVisibleItemPosition();
-        StickerPackListItemViewHolder viewHolder = (StickerPackListItemViewHolder) packRecyclerView.findViewHolderForAdapterPosition(firstVisibleItemPosition);
-        if (viewHolder != null) {
-            final int widthOfImageRow = viewHolder.imageRowView.getMeasuredWidth();
-            final int max = Math.max(widthOfImageRow / previewSize, 1);
-            int maxNumberOfImagesInARow = Math.min(STICKER_PREVIEW_DISPLAY_LIMIT, max);
-            int minMarginBetweenImages = (widthOfImageRow - maxNumberOfImagesInARow * previewSize) / (maxNumberOfImagesInARow - 1);
-            allStickerPacksListAdapter.setImageRowSpec(maxNumberOfImagesInARow, minMarginBetweenImages);
+        final int firstVisibleItemPosition = packLayoutManager.findFirstVisibleItemPosition();
+        final StickerPackListItemViewHolder viewHolder = (StickerPackListItemViewHolder) packRecyclerView.findViewHolderForAdapterPosition(firstVisibleItemPosition);
+        if (viewHolder == null || viewHolder.imageRowView.getMeasuredWidth() == 0) {
+            return false;
         }
+        final int widthOfImageRow = viewHolder.imageRowView.getMeasuredWidth();
+        final int maxNumberOfImagesInARow = Math.min(STICKER_PREVIEW_DISPLAY_LIMIT, Math.max(widthOfImageRow / previewSize, 1));
+        final int minMarginBetweenImages = maxNumberOfImagesInARow > 1
+                ? (widthOfImageRow - maxNumberOfImagesInARow * previewSize) / (maxNumberOfImagesInARow - 1)
+                : 0;
+        allStickerPacksListAdapter.setImageRowSpec(maxNumberOfImagesInARow, minMarginBetweenImages);
+        return true;
     }
 }

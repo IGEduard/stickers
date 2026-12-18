@@ -14,7 +14,6 @@ import android.os.Looper;
 import android.text.format.Formatter;
 import android.view.View;
 import android.view.ViewTreeObserver;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -28,7 +27,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.facebook.drawee.view.SimpleDraweeView;
 
-import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class StickerPackDetailsActivity extends AddStickerPackActivity {
@@ -55,10 +54,11 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
     private int numColumns;
     private View addButton;
     private View alreadyAddedText;
+    private View addContainer;
     private StickerPack stickerPack;
     private View divider;
 
-    private final Executor executor = Executors.newSingleThreadExecutor();
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final Handler handler = new Handler(Looper.getMainLooper());
 
 
@@ -70,15 +70,17 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        ViewCompat.setOnApplyWindowInsetsListener(toolbar, (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
+        // Edge to edge: pad the app bar below the status bar and the add button above the navigation bar.
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.app_bar), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(bars.left, bars.top, bars.right, 0);
             return insets;
         });
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.sticker_list), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), systemBars.bottom);
+        final View bottomBar = findViewById(R.id.bottom_bar);
+        final int bottomBarPadding = bottomBar.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(bottomBar, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), bottomBarPadding + bars.bottom);
             return insets;
         });
 
@@ -90,12 +92,13 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         }
         TextView packNameTextView = findViewById(R.id.pack_name);
         TextView packPublisherTextView = findViewById(R.id.author);
-        ImageView packTrayIcon = findViewById(R.id.tray_image);
+        SimpleDraweeView packTrayIcon = findViewById(R.id.tray_image);
         TextView packSizeTextView = findViewById(R.id.pack_size);
         SimpleDraweeView expandedStickerView = findViewById(R.id.sticker_details_expanded_sticker);
 
         addButton = findViewById(R.id.add_to_whatsapp_button);
         alreadyAddedText = findViewById(R.id.already_added_text);
+        addContainer = findViewById(R.id.add_container);
         layoutManager = new GridLayoutManager(this, 1);
         recyclerView = findViewById(R.id.sticker_list);
         recyclerView.setLayoutManager(layoutManager);
@@ -114,7 +117,8 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         }
         packNameTextView.setText(stickerPack.name);
         packPublisherTextView.setText(stickerPack.publisher);
-        packTrayIcon.setImageURI(StickerPackLoader.getStickerAssetUri(stickerPack.identifier, stickerPack.trayImageFile));
+        StickerImageLoader.load(packTrayIcon, StickerPackLoader.getStickerAssetUri(stickerPack.identifier, stickerPack.trayImageFile),
+                getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_tray_size), false);
         packSizeTextView.setText(Formatter.formatFileSize(this, stickerPack.getTotalSize()));
         addButton.setOnClickListener(v -> addStickerPackToWhatsApp(stickerPack.identifier, stickerPack.name));
         if (getSupportActionBar() != null) {
@@ -161,22 +165,25 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         checkIfPackIsAdded(stickerPack);
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        executor.shutdownNow();
+    }
+
     private void checkIfPackIsAdded(StickerPack stickerPack) {
         executor.execute(() -> {
             final boolean isWhitelisted = WhitelistCheck.isWhitelisted(StickerPackDetailsActivity.this, stickerPack.identifier);
-            handler.post(() -> updateAddUI(isWhitelisted));
+            handler.post(() -> {
+                if (!isFinishing() && !isDestroyed()) {
+                    updateAddUI(isWhitelisted);
+                }
+            });
         });
     }
 
     private void updateAddUI(Boolean isWhitelisted) {
-        if (isWhitelisted) {
-            addButton.setVisibility(View.GONE);
-            alreadyAddedText.setVisibility(View.VISIBLE);
-            findViewById(R.id.sticker_pack_details_tap_to_preview).setVisibility(View.GONE);
-        } else {
-            addButton.setVisibility(View.VISIBLE);
-            alreadyAddedText.setVisibility(View.GONE);
-            findViewById(R.id.sticker_pack_details_tap_to_preview).setVisibility(View.VISIBLE);
-        }
+        addContainer.setVisibility(isWhitelisted ? View.GONE : View.VISIBLE);
+        alreadyAddedText.setVisibility(isWhitelisted ? View.VISIBLE : View.GONE);
     }
 }

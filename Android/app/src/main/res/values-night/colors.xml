@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 dark scheme from the same green seed. -->
+    <color name="md_primary">#82D5C8</color>
+    <color name="md_on_primary">#003731</color>
+    <color name="md_primary_container">#005048</color>
+    <color name="md_on_primary_container">#9EF2E3</color>
+    <color name="md_secondary">#B1CCC6</color>
+    <color name="md_on_secondary">#1C3531</color>
+    <color name="md_secondary_container">#334B47</color>
+    <color name="md_on_secondary_container">#CCE8E2</color>
+    <color name="md_tertiary">#ADCAE6</color>
+    <color name="md_on_tertiary">#153349</color>
+    <color name="md_tertiary_container">#2D4960</color>
+    <color name="md_on_tertiary_container">#CCE5FF</color>
+    <color name="md_surface">#0E1513</color>
+    <color name="md_on_surface">#DDE4E1</color>
+    <color name="md_surface_variant">#3F4947</color>
+    <color name="md_on_surface_variant">#BEC9C6</color>
+    <color name="md_outline">#899390</color>
+    <color name="md_outline_variant">#3F4947</color>
+    <color name="md_surface_container_lowest">#090F0E</color>
+    <color name="md_surface_container_low">#171D1B</color>
+    <color name="md_surface_container">#1B2120</color>
+    <color name="md_surface_container_high">#252B2A</color>
+    <color name="md_surface_container_highest">#303634</color>
+    <color name="md_surface_dim">#0E1513</color>
+    <color name="md_surface_bright">#343B39</color>
+    <color name="md_inverse_surface">#DDE4E1</color>
+    <color name="md_inverse_on_surface">#2B3230</color>
+    <color name="md_inverse_primary">#006A60</color>
+</resources>

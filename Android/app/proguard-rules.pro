@@ -19,3 +19,12 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Fresco creates these by reflection (Class.forName + constructor). Without these rules R8
+# strips the constructors and animated WebP stickers show only their first frame in release.
+-keep class com.facebook.animated.webp.WebPImageDecoder {
+    public <init>(...);
+}
+-keep class com.facebook.fresco.animation.factory.AnimatedFactoryV2Impl {
+    public <init>(...);
+}

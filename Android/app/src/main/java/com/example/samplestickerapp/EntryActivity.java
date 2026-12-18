@@ -10,56 +10,106 @@ package com.example.samplestickerapp;
 
 import android.content.Context;
 import android.content.Intent;
-import android.os.AsyncTask;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
-import android.util.Pair;
-import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.core.splashscreen.SplashScreen;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class EntryActivity extends BaseActivity {
-    private View progressBar;
-    private LoadListAsyncTask loadListAsyncTask;
+    private static final String TAG = "EntryActivity";
+    private static final String PREFS_NAME = "entry";
+    private static final String KEY_VALIDATED_VERSION_CODE = "validated_version_code";
+
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private volatile boolean loading = true;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        // The system splash screen stays up while the packs load, instead of a separate progress screen.
+        final SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
+        splashScreen.setKeepOnScreenCondition(() -> loading);
         setContentView(R.layout.activity_entry);
-        overridePendingTransition(0, 0);
-        if (getSupportActionBar() != null) {
-            getSupportActionBar().hide();
+        executor.execute(this::loadStickerPacks);
+    }
+
+    private void loadStickerPacks() {
+        final Context context = getApplicationContext();
+        ArrayList<StickerPack> stickerPackList = null;
+        String error = null;
+        try {
+            stickerPackList = StickerPackLoader.fetchStickerPacks(context);
+            if (stickerPackList.isEmpty()) {
+                error = "could not find any packs";
+            } else if (shouldValidate(context)) {
+                for (StickerPack stickerPack : stickerPackList) {
+                    StickerPackValidator.verifyStickerPackValidity(context, stickerPack);
+                }
+                markValidated(context);
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "error fetching sticker packs", e);
+            error = e.getMessage();
         }
-        progressBar = findViewById(R.id.entry_activity_progress);
-        loadListAsyncTask = new LoadListAsyncTask(this);
-        loadListAsyncTask.execute();
+        final ArrayList<StickerPack> packs = stickerPackList;
+        final String errorMessage = error;
+        mainHandler.post(() -> {
+            if (isFinishing() || isDestroyed()) {
+                return;
+            }
+            if (errorMessage != null) {
+                showErrorMessage(errorMessage);
+            } else {
+                showStickerPack(packs);
+            }
+            loading = false;
+        });
+    }
+
+    /**
+     * Checking every sticker reads the whole asset folder (tens of MB), which made every launch slow.
+     * The stickers cannot change without a new app version, so release builds check once per version
+     * (they are also checked before the build with tools/7tv_pack.py validate). Debug builds always check.
+     */
+    private static boolean shouldValidate(Context context) {
+        return BuildConfig.DEBUG || prefs(context).getInt(KEY_VALIDATED_VERSION_CODE, -1) != BuildConfig.VERSION_CODE;
+    }
+
+    private static void markValidated(Context context) {
+        prefs(context).edit().putInt(KEY_VALIDATED_VERSION_CODE, BuildConfig.VERSION_CODE).apply();
+    }
+
+    private static SharedPreferences prefs(Context context) {
+        return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
     }
 
     private void showStickerPack(ArrayList<StickerPack> stickerPackList) {
-        progressBar.setVisibility(View.GONE);
+        final Intent intent;
         if (stickerPackList.size() > 1) {
-            final Intent intent = new Intent(this, StickerPackListActivity.class);
+            intent = new Intent(this, StickerPackListActivity.class);
             intent.putParcelableArrayListExtra(StickerPackListActivity.EXTRA_STICKER_PACK_LIST_DATA, stickerPackList);
-            startActivity(intent);
-            finish();
-            overridePendingTransition(0, 0);
         } else {
-            final Intent intent = new Intent(this, StickerPackDetailsActivity.class);
+            intent = new Intent(this, StickerPackDetailsActivity.class);
             intent.putExtra(StickerPackDetailsActivity.EXTRA_SHOW_UP_BUTTON, false);
             intent.putExtra(StickerPackDetailsActivity.EXTRA_STICKER_PACK_DATA, stickerPackList.get(0));
-            startActivity(intent);
-            finish();
-            overridePendingTransition(0, 0);
         }
+        intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+        startActivity(intent);
+        finish();
     }
 
     private void showErrorMessage(String errorMessage) {
-        progressBar.setVisibility(View.GONE);
-        Log.e("EntryActivity", "error fetching sticker packs, " + errorMessage);
+        Log.e(TAG, "error fetching sticker packs, " + errorMessage);
         final TextView errorMessageTV = findViewById(R.id.error_message);
         errorMessageTV.setText(getString(R.string.error_message, errorMessage));
     }
@@ -67,52 +117,6 @@ public class EntryActivity extends BaseActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (loadListAsyncTask != null && !loadListAsyncTask.isCancelled()) {
-            loadListAsyncTask.cancel(true);
-        }
-    }
-
-    static class LoadListAsyncTask extends AsyncTask<Void, Void, Pair<String, ArrayList<StickerPack>>> {
-        private final WeakReference<EntryActivity> contextWeakReference;
-
-        LoadListAsyncTask(EntryActivity activity) {
-            this.contextWeakReference = new WeakReference<>(activity);
-        }
-
-        @Override
-        protected Pair<String, ArrayList<StickerPack>> doInBackground(Void... voids) {
-            ArrayList<StickerPack> stickerPackList;
-            try {
-                final Context context = contextWeakReference.get();
-                if (context != null) {
-                    stickerPackList = StickerPackLoader.fetchStickerPacks(context);
-                    if (stickerPackList.size() == 0) {
-                        return new Pair<>("could not find any packs", null);
-                    }
-                    for (StickerPack stickerPack : stickerPackList) {
-                        StickerPackValidator.verifyStickerPackValidity(context, stickerPack);
-                    }
-                    return new Pair<>(null, stickerPackList);
-                } else {
-                    return new Pair<>("could not fetch sticker packs", null);
-                }
-            } catch (Exception e) {
-                Log.e("EntryActivity", "error fetching sticker packs", e);
-                return new Pair<>(e.getMessage(), null);
-            }
-        }
-
-        @Override
-        protected void onPostExecute(Pair<String, ArrayList<StickerPack>> stringListPair) {
-
-            final EntryActivity entryActivity = contextWeakReference.get();
-            if (entryActivity != null) {
-                if (stringListPair.first != null) {
-                    entryActivity.showErrorMessage(stringListPair.first);
-                } else {
-                    entryActivity.showStickerPack(stringListPair.second);
-                }
-            }
-        }
+        executor.shutdownNow();
     }
 }

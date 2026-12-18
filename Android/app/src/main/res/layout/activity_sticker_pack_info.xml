@@ -12,13 +12,13 @@
         android:background="@android:color/transparent"
         android:fitsSystemWindows="true"
         app:elevation="0dp"
-        android:theme="@style/AppTheme.AppBarOverlay">
+>
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            app:popupTheme="@style/AppTheme.PopupOverlay" />
+ />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -32,7 +32,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@android:color/white"
+            android:background="?attr/colorSurface"
             android:orientation="vertical">
 
             <TextView
@@ -40,7 +40,7 @@
                 style="@style/InfoButtonStyle"
                 android:clickable="false"
                 android:text="@string/info_screen_tray_icon"
-                android:textColor="#B9B9B9"
+                android:textColor="?attr/colorOnSurfaceVariant"
                 tools:drawableLeft="@drawable/sticker_3rdparty_web"
                 tools:drawableStart="@drawable/sticker_3rdparty_web" />
 

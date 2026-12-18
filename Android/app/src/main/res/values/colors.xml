@@ -1,10 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#FFFFFF</color>
-    <color name="colorPrimaryDark">#BABABA</color>
-    <color name="colorAccent">#128C7E</color>
-    <color name="inactiveAddButtonColor">#B3B3B3</color>
-    <color name="infoPageBackgroundColor">#EBEBEB</color>
-    <color name="actionBarArrowColor">@color/colorAccent</color>
-    <color name="animatedStickerIndicator">#66000000</color>
+    <!-- Material 3 light scheme from the WhatsApp-like green seed #128C7E.
+         On Android 12+ the wallpaper colors replace these (see StickerApplication). -->
+    <color name="md_primary">#006A60</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#9EF2E3</color>
+    <color name="md_on_primary_container">#00201C</color>
+    <color name="md_secondary">#4A635F</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#CCE8E2</color>
+    <color name="md_on_secondary_container">#05201C</color>
+    <color name="md_tertiary">#456179</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#CCE5FF</color>
+    <color name="md_on_tertiary_container">#001E31</color>
+    <color name="md_surface">#F4FBF8</color>
+    <color name="md_on_surface">#171D1B</color>
+    <color name="md_surface_variant">#DAE5E1</color>
+    <color name="md_on_surface_variant">#3F4947</color>
+    <color name="md_outline">#6F7977</color>
+    <color name="md_outline_variant">#BEC9C6</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#EFF5F2</color>
+    <color name="md_surface_container">#E9EFEC</color>
+    <color name="md_surface_container_high">#E3EAE7</color>
+    <color name="md_surface_container_highest">#DDE4E1</color>
+    <color name="md_surface_dim">#D5DBD9</color>
+    <color name="md_surface_bright">#F4FBF8</color>
+    <color name="md_inverse_surface">#2B3230</color>
+    <color name="md_inverse_on_surface">#ECF2EF</color>
+    <color name="md_inverse_primary">#82D5C8</color>
+
+    <color name="splash_background">@color/md_surface</color>
+    <color name="splash_icon_background">#000000</color>
+
+    <!-- Info screen background. -->
+    <color name="infoPageBackgroundColor">@color/md_surface_container</color>
 </resources>
