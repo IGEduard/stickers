@@ -39,6 +39,15 @@ PORTS = range(8770, 8780)
 MAX_BODY = 2 * 1024 * 1024
 
 
+def code_version() -> list[int]:
+    return [(ROOT / name).stat().st_mtime_ns for name in ("7tv_ui.py", "7tv_pack.py")]
+
+
+# The page is read from disk every time, but this program is not: after an update the page may
+# ask for things an old server doesn't know. STARTED_WITH tells when that is the case.
+STARTED_WITH = code_version()
+
+
 class UserError(Exception):
     """A problem to show in the page as it is."""
 
@@ -79,7 +88,8 @@ class App:
             packs.append({"id": p["identifier"], "name": p["name"], "base": tv.pack_base(p["identifier"]),
                           "animated": bool(p.get("animated_sticker_pack")), "tray": p["tray_image_file"],
                           "tray_version": file_info(folder / p["tray_image_file"])[1], "stickers": stickers})
-        return {"packs": packs, "max": tv.PACK_MAX, "min": tv.PACK_MIN, "assets": str(self.assets)}
+        return {"packs": packs, "max": tv.PACK_MAX, "min": tv.PACK_MIN, "assets": str(self.assets),
+                "outdated": code_version() != STARTED_WITH}
 
     def asset(self, identifier: str, file_name: str) -> Path | None:
         """Only files listed in contents.json are served."""
@@ -213,6 +223,7 @@ class App:
 
 class Handler(BaseHTTPRequestHandler):
     app: App
+    server: Server
     server_version = SERVER_NAME
     protocol_version = "HTTP/1.1"
 
@@ -247,6 +258,13 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             self.send_json({"error": f"{type(e).__name__}: {e}"}, 500)
+
+    def quit(self) -> dict:
+        """Asked by a newer copy of this program, which takes over the port."""
+        if self.app.job["state"] == "running":
+            raise UserError("O adăugare e în curs.")
+        threading.Timer(0.2, self.server.shutdown).start()  # after the answer is sent
+        return {}
 
     def do_GET(self) -> None:
         if not self.local():
@@ -284,7 +302,8 @@ class Handler(BaseHTTPRequestHandler):
                    "/api/plan": lambda b: {"items": self.app.plan(b["items"])},
                    "/api/add": lambda b: self.app.add(b["items"]),
                    "/api/remove": lambda b: self.app.remove(b["pack"], b["files"]),
-                   "/api/undo": lambda b: self.app.undo(b["undo"])}
+                   "/api/undo": lambda b: self.app.undo(b["undo"]),
+                   "/api/quit": lambda b: self.quit()}
         action = actions.get(self.path)
         if not action:
             return self.send_json({"error": "not found"}, HTTPStatus.NOT_FOUND)
@@ -296,13 +315,30 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = False  # on Windows this would let two servers share one port
 
 
-def already_running(port: int, assets: Path) -> bool:
-    """True if this page, for the same assets folder, is already served on the port."""
+def running_page(port: int, assets: Path) -> dict | None:
+    """What /api/packs says, if this page is already served on the port for the same assets folder."""
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/packs", timeout=3) as resp:
-            return (resp.headers.get("Server") or "").startswith(SERVER_NAME) and json.load(resp)["assets"] == str(assets)
+            state = json.load(resp)
+            ours = (resp.headers.get("Server") or "").startswith(SERVER_NAME) and state["assets"] == str(assets)
+            return state if ours else None
     except (OSError, ValueError, KeyError):
-        return False
+        return None
+
+
+def replace_server(port: int) -> Server | None:
+    """Asks the old server on the port to stop, and takes its place. None if it doesn't stop."""
+    request = urllib.request.Request(f"http://127.0.0.1:{port}/api/quit", b"{}", {"Content-Type": "application/json"})
+    try:
+        urllib.request.urlopen(request, timeout=3).close()
+    except OSError:  # it is adding stickers now, or it is too old to know the request
+        return None
+    for _ in range(50):
+        try:
+            return Server(("127.0.0.1", port), Handler)
+        except OSError:
+            time.sleep(0.1)
+    return None
 
 
 def main() -> int:
@@ -327,7 +363,16 @@ def main() -> int:
             server = Server(("127.0.0.1", port), Handler)
             break
         except OSError:
-            if already_running(port, assets):
+            state = running_page(port, assets)
+            if state and state.get("outdated", True):
+                server = replace_server(port)
+                if server:
+                    tv.log("Am înlocuit interfața veche, care era încă pornită.")
+                    break
+                tv.log("EROARE: e încă pornită o versiune mai veche a interfeței. Închide cealaltă fereastră neagră "
+                       "(după ce termină, dacă tocmai adaugă stickere), apoi pornește din nou start_ui.bat.")
+                return 2
+            if state:
                 tv.log(f"Interfața e deja pornită: http://127.0.0.1:{port}")
                 if not args.no_browser:
                     webbrowser.open(f"http://127.0.0.1:{port}")
@@ -344,6 +389,8 @@ def main() -> int:
         server.serve_forever()
     except KeyboardInterrupt:
         pass
+    finally:
+        server.server_close()
     return 0
 
 

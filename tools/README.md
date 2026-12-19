@@ -46,7 +46,8 @@ https://7tv.app/emotes/...
 ```
 
 Pagina folosește aceleași funcții ca linia de comandă, deci rezultatul e identic. Serverul răspunde
-doar pe calculatorul tău. Îl oprești închizând fereastra lui.
+doar pe calculatorul tău. Îl oprești închizând fereastra lui. Dacă scripturile se actualizează cât
+e pornit, pornește din nou `start_ui.bat`: versiunea nouă o înlocuiește pe cea veche.
 
 ## Cum arată link-urile
 
