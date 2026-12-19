@@ -11,6 +11,7 @@ Android/app/src/main/assets/<Static_|Animated_><Pack>/ and updates contents.json
     python tools/7tv_pack.py validate
     python tools/7tv_pack.py optimize
 
+7tv_ui.py puts a local web page on top of the same functions.
 Only dependency: Pillow (pip install -r tools/requirements.txt).
 See tools/README.md for the links file format.
 """
@@ -60,6 +61,8 @@ USER_AGENT = "7tv-whatsapp-sticker-tool/1.0"
 STATIC_PREFIX, ANIMATED_PREFIX = "Static_", "Animated_"
 TRAY_FILE = "tray_image.png"
 FALLBACK_EMOJI = "😀"
+# The old mixed pack is called just "Animated", with nothing after the prefix.
+MIX_IDENTIFIER, MIX_BASE = "Animated", "Mix"
 
 # 7TV ids: 26-char ULIDs (current) or 24-char hex ObjectIds (old emotes).
 ID_PATTERN = r"(?:[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{24})"
@@ -129,12 +132,61 @@ def parse_ref(token: str) -> tuple[str, str] | None:
     return None
 
 
-def pack_base(name: str) -> str:
-    name = name.strip()
+def pack_base(identifier: str) -> str:
+    """Static_Cats_2 -> "Cats": the name shared by a pack's static, animated and numbered versions."""
+    if identifier == MIX_IDENTIFIER:
+        return MIX_BASE
     for prefix in (STATIC_PREFIX, ANIMATED_PREFIX):
-        if name.startswith(prefix):
-            name = name[len(prefix):]
-    return name
+        if identifier.startswith(prefix):
+            identifier = identifier[len(prefix):]
+            break
+    return re.sub(r"_\d+$", "", identifier)
+
+
+def pack_family(base: str, animated: bool) -> list[str]:
+    """Identifiers to fill in order: <prefix><base>, then <prefix><base>_2, _3, ..."""
+    prefix = ANIMATED_PREFIX if animated else STATIC_PREFIX
+    first = MIX_IDENTIFIER if animated and base == MIX_BASE else f"{prefix}{base}"
+    return [first] + [f"{prefix}{base}_{i}" for i in range(2, 100)]
+
+
+def pack_names(contents: dict) -> dict[str, str]:
+    """Every way an existing pack can be written (lowercase, spaces) -> its base name."""
+    names: dict[str, str] = {}
+    for p in contents["sticker_packs"]:
+        base = pack_base(p["identifier"])
+        for name in (base, p["identifier"], p["name"]):
+            names.setdefault(name.replace("_", " ").lower(), base)
+    return names
+
+
+def find_pack(name: str, names: dict[str, str]) -> str | None:
+    """Base name of the existing pack meant by "cats", "Animated Cats 2", "Static_Cats"..., else None.
+    Case matters: on Windows a new Static_cats would land in the same folder as Static_Cats."""
+    key = re.sub(r"[\s_]+", " ", name).strip().lower()
+    for k in (key, re.sub(r"^(static|animated) ", "", key)):
+        for candidate in (k, re.sub(r" \d+$", "", k)):
+            if candidate in names:
+                return names[candidate]
+    return None
+
+
+def to_base(name: str, names: dict[str, str]) -> str:
+    """Base name for a pack typed by a person: an existing one if it matches, else a new one."""
+    return find_pack(name, names) or re.sub(
+        r"\s+", "_", re.sub(r"^(static|animated)[\s_]+", "", name.strip(), flags=re.I))
+
+
+def parse_header(line: str, names: dict[str, str]) -> str | None:
+    """Base name if the line names a pack: [Anything], or an existing pack / "animated x" without brackets."""
+    bracketed = re.fullmatch(r"\[(.+)\]", line)
+    if bracketed:
+        return to_base(bracketed.group(1), names)
+    if parse_ref(line.split()[0]):
+        return None
+    if find_pack(line, names) or re.match(r"(static|animated)[\s_]+\S", line, re.I):
+        return to_base(line, names)
+    return None
 
 
 def parse_line(line: str, pack: str | None, where: str) -> Request:
@@ -143,7 +195,9 @@ def parse_line(line: str, pack: str | None, where: str) -> Request:
     if not ref:
         raise ValueError(f"{where}: nu recunosc link-ul/ID-ul 7TV: {parts[0]}")
     if not pack:
-        raise ValueError(f"{where}: lipsește pachetul; pune [NumePachet] deasupra sau folosește --pack")
+        raise ValueError(f"{where}: lipsește pachetul; pune [NumePachet] deasupra sau alege pachetul")
+    if not IDENTIFIER_RE.fullmatch(pack) or ".." in pack:
+        raise ValueError(f"{where}: numele pachetului '{pack}' poate conține doar a-z, A-Z, 0-9, _ - . , ' și spațiu")
     name, emojis = None, []
     for extra in parts[1:]:
         if extra.startswith("name="):
@@ -155,26 +209,36 @@ def parse_line(line: str, pack: str | None, where: str) -> Request:
     return Request(pack, ref[0], ref[1], emojis, name, where)
 
 
-def read_sources(sources: list[str], default_pack: str | None) -> list[Request]:
+def parse_text(text: str, pack: str | None, names: dict[str, str], source: str) -> tuple[list[Request], list[str]]:
+    """Reads links grouped under pack headers. Returns the requests and one message per bad line."""
+    requests, errors = [], []
+    for no, raw in enumerate(text.splitlines(), 1):
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        header = parse_header(line, names)
+        if header:
+            pack = header
+            continue
+        try:
+            requests.append(parse_line(line, pack, f"{source}{no}"))
+        except ValueError as e:
+            errors.append(str(e))
+    return requests, errors
+
+
+def read_sources(sources: list[str], default_pack: str | None, names: dict[str, str]) -> list[Request]:
+    pack = to_base(default_pack, names) if default_pack else None
     requests: list[Request] = []
     for src in sources:
         path = Path(src)
         if path.is_file():
-            pack = default_pack
-            for no, raw in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
-                line = raw.split("#", 1)[0].strip() if not raw.lstrip().startswith("#") else ""
-                if not line:
-                    continue
-                header = re.fullmatch(r"\[(.+)\]", line)
-                if header:
-                    pack = pack_base(header.group(1))
-                    continue
-                requests.append(parse_line(line, pack, f"{path.name}:{no}"))
+            found, errors = parse_text(path.read_text(encoding="utf-8-sig"), pack, names, f"{path.name}:")
+            if errors:
+                raise ValueError("\n".join(errors))
+            requests += found
         else:
-            requests.append(parse_line(src, default_pack and pack_base(default_pack), src))
-    for r in requests:
-        if not IDENTIFIER_RE.fullmatch(r.pack) or ".." in r.pack:
-            raise ValueError(f"{r.where}: numele pachetului '{r.pack}' poate conține doar a-z, A-Z, 0-9, _ - . , ' și spațiu")
+            requests.append(parse_line(src, pack, src))
     return requests
 
 
@@ -208,6 +272,7 @@ class Emote:
     pack: str
     emojis: list[str]
     custom_name: bool
+    animated: bool  # what 7TV says; the converter decides from the real number of frames
     data: bytes = b""
     source_file: str = ""
 
@@ -231,12 +296,14 @@ def resolve(req: Request) -> list[Emote]:
             if not host or not host.get("files"):
                 log(f"  sărit {e.get('name')}: emote șters sau indisponibil")
                 continue
-            out.append(Emote(e["id"], e["name"], host["url"], host["files"], req.pack, list(req.emojis), False))
+            out.append(Emote(e["id"], e["name"], host["url"], host["files"], req.pack, list(req.emojis), False,
+                             bool(e["data"].get("animated"))))
         log(f"  set {data.get('name', req.id)}: {len(out)} emote-uri")
         return out
     data = json.loads(http_get(f"{API}/emotes/{req.id}"))
     host = data["host"]
-    return [Emote(data["id"], req.name or data["name"], host["url"], host["files"], req.pack, list(req.emojis), bool(req.name))]
+    return [Emote(data["id"], req.name or data["name"], host["url"], host["files"], req.pack, list(req.emojis), bool(req.name),
+                  bool(data.get("animated")))]
 
 
 def download(emote: Emote) -> Emote:
@@ -579,8 +646,8 @@ NAME_OVERRIDES = {
 def friendly_name(identifier: str) -> str:
     """Static_Cats_2 -> "Cats 2", Animated_LoL -> "Animated League of Legends".
     Only the shown name changes; the identifier stays, so packs already in WhatsApp are kept."""
-    if identifier == ANIMATED_PREFIX.rstrip("_"):  # the old mixed pack called just "Animated"
-        return "Animated Mix"
+    if identifier == MIX_IDENTIFIER:
+        return f"Animated {MIX_BASE}"
     animated = identifier.startswith(ANIMATED_PREFIX)
     base = identifier
     for prefix in (STATIC_PREFIX, ANIMATED_PREFIX):
@@ -610,16 +677,23 @@ class Placement:
     added: list[tuple[str, dict, Emote]] = field(default_factory=list)  # (file name, result, emote)
 
 
-def plan(converted: list[tuple[Emote, dict]], contents: dict) -> tuple[list[Placement], list[str]]:
-    """Assigns every converted emote to a pack: <prefix><base>, then <prefix><base>_2, _3, ..."""
+@dataclass
+class Skipped:
+    """Emotes left out of the packs, and why."""
+    emotes: list[Emote]
+    kind: str  # "exists" or "too_few"
+    reason: str
+
+
+def plan(converted: list[tuple[Emote, dict]], contents: dict) -> tuple[list[Placement], list[Skipped]]:
+    """Assigns every emote to the first pack of its family with room. Only reads result["animated"]."""
     packs = {p["identifier"]: p for p in contents["sticker_packs"]}
     template = contents["sticker_packs"][0] if contents["sticker_packs"] else None
     placements: dict[str, Placement] = {}
-    notes: list[str] = []
+    skipped: list[Skipped] = []
 
     for emote, result in converted:
-        prefix = ANIMATED_PREFIX if result["animated"] else STATIC_PREFIX
-        family = [f"{prefix}{emote.pack}"] + [f"{prefix}{emote.pack}_{i}" for i in range(2, 100)]
+        family = pack_family(emote.pack, result["animated"])
         stem = file_stem(emote.name, emote.id)
 
         def names_in(identifier: str) -> set[str]:
@@ -629,7 +703,7 @@ def plan(converted: list[tuple[Emote, dict]], contents: dict) -> tuple[list[Plac
 
         taken = set().union(*(names_in(i) for i in family if i in packs or i in placements))
         if f"{stem}.webp".lower() in taken and not emote.custom_name:
-            notes.append(f"sărit {emote.name}: există deja un {stem}.webp în {prefix}{emote.pack}* (folosește name=AltNume ca să-l adaugi totuși)")
+            skipped.append(Skipped([emote], "exists", f"sărit {emote.name}: există deja un {stem}.webp în {family[0]}* (dă-i alt nume ca să-l adaugi totuși)"))
             continue
         n = 2
         while f"{stem}.webp".lower() in taken:
@@ -650,10 +724,11 @@ def plan(converted: list[tuple[Emote, dict]], contents: dict) -> tuple[list[Plac
     for identifier, pl in placements.items():
         if pl.is_new and len(pl.added) < PACK_MIN:
             names = ", ".join(e.name for _, _, e in pl.added)
-            notes.append(f"NU am creat {identifier}: doar {len(pl.added)} sticker(e) ({names}); WhatsApp cere minim {PACK_MIN}")
+            skipped.append(Skipped([e for _, _, e in pl.added], "too_few",
+                                   f"nu creez {identifier}: doar {len(pl.added)} sticker(e) ({names}); WhatsApp cere minim {PACK_MIN}"))
             continue
         final.append(pl)
-    return final, notes
+    return final, skipped
 
 
 def write(placements: list[Placement], contents: dict, newline: str, assets: Path) -> None:
@@ -777,72 +852,96 @@ def validate(assets: Path, only: set[str] | None = None) -> tuple[list[str], lis
 # --------------------------------------------------------------------------- commands
 
 
-def cmd_add(args) -> int:
-    t0 = time.perf_counter()
-    assets = Path(args.assets)
-    requests = read_sources(args.sources, args.pack)
-    log(f"{len(requests)} link-uri citite. Caut emote-urile pe 7TV...")
-
-    emotes: list[Emote] = []
+def resolve_all(requests: list[Request]) -> tuple[list[Emote], list[str]]:
+    """Looks the links up on 7TV. Returns the emotes, each once, and one message per failed link."""
+    emotes: dict[str, Emote] = {}
+    errors = []
     with cf.ThreadPoolExecutor(8) as pool:
         for req, fut in [(r, pool.submit(resolve, r)) for r in requests]:
             try:
-                emotes.extend(fut.result())
+                for e in fut.result():
+                    emotes.setdefault(e.id, e)
             except Exception as e:  # noqa: BLE001 - keep going with the other links
-                log(f"  EROARE {req.where}: {e}")
+                errors.append(f"{req.where}: {e}")
+    return list(emotes.values()), errors
 
-    # Skip emotes already in the pack before spending time on them (re-running the same file is cheap).
-    contents, _ = load_contents(assets)
+
+def split_existing(emotes: list[Emote], contents: dict) -> tuple[list[Emote], list[Emote]]:
+    """(new, already in the pack). Known before any conversion, so re-running the same file is cheap."""
     existing: dict[str, set[str]] = {}
     for p in contents["sticker_packs"]:
-        base = re.sub(r"_\d+$", "", pack_base(p["identifier"]))
-        existing.setdefault(base, set()).update(s["image_file"].lower() for s in p["stickers"])
-    unique, seen, already = [], set(), []
+        existing.setdefault(pack_base(p["identifier"]), set()).update(s["image_file"].lower() for s in p["stickers"])
+    new, already = [], []
     for e in emotes:
-        if e.id in seen:
-            continue
-        seen.add(e.id)
-        if not e.custom_name and f"{file_stem(e.name, e.id)}.webp".lower() in existing.get(e.pack, set()):
-            already.append(e.name)
-            continue
-        unique.append(e)
-    if already:
-        log(f"  sărite {len(already)} deja existente: {', '.join(already[:10])}{' ...' if len(already) > 10 else ''}")
-    if not unique:
-        log("Nimic nou de adăugat.")
-        return 0
-    log(f"Descarc {len(unique)} emote-uri...")
+        taken = not e.custom_name and f"{file_stem(e.name, e.id)}.webp".lower() in existing.get(e.pack, set())
+        (already if taken else new).append(e)
+    return new, already
+
+
+def convert_all(emotes: list[Emote], jobs: int, margin: int, crop: bool, progress) -> list[tuple[Emote, dict]]:
+    """Downloads and converts in parallel, keeping the order. Failed emotes are left out.
+    Calls progress(done, total, emote, result or None, error or None) after each one."""
+    total, done = len(emotes), 0
     downloaded = []
     with cf.ThreadPoolExecutor(8) as pool:
-        for e, fut in [(e, pool.submit(download, e)) for e in unique]:
+        for e, fut in [(e, pool.submit(download, e)) for e in emotes]:
             try:
                 downloaded.append(fut.result())
             except Exception as ex:  # noqa: BLE001
-                log(f"  EROARE {e.name}: {ex}")
+                done += 1
+                progress(done, total, e, None, ex)
+    if not downloaded:
+        return []
 
-    jobs = max(1, min(args.jobs, len(downloaded)))
-    log(f"Convertesc pe {jobs} procese...")
     converted: list[tuple[Emote, dict]] = []
-    with cf.ProcessPoolExecutor(jobs) as pool:
+    with cf.ProcessPoolExecutor(max(1, min(jobs, len(downloaded)))) as pool:
         # Biggest first, so the slow animations don't end up alone at the end.
         by_size = sorted(downloaded, key=lambda e: len(e.data), reverse=True)
-        futures = {pool.submit(convert_job, e.data, args.margin, not args.no_crop): e for e in by_size}
-        for i, fut in enumerate(cf.as_completed(futures), 1):
-            e = futures[fut]
+        futures = {pool.submit(convert_job, e.data, margin, crop): e for e in by_size}
+        for fut in cf.as_completed(futures):
+            e, done = futures[fut], done + 1
             try:
                 result = fut.result()
             except Exception as ex:  # noqa: BLE001
-                log(f"  [{i}/{len(futures)}] EROARE {e.name}: {ex}")
+                progress(done, total, e, None, ex)
                 continue
             converted.append((e, result))
-            log(f"  [{i}/{len(futures)}] {e.name:<24} {result['info']:<44} {len(result['webp']) // 1024:>4} KB  {result['seconds']:.1f}s")
-    order = {e.id: i for i, e in enumerate(unique)}
-    converted.sort(key=lambda item: order[item[0].id])
+            progress(done, total, e, result, None)
+    order = {e.id: i for i, e in enumerate(emotes)}
+    return sorted(converted, key=lambda item: order[item[0].id])
+
+
+def log_progress(done: int, total: int, emote: Emote, result: dict | None, error: Exception | None) -> None:
+    if error:
+        log(f"  [{done}/{total}] EROARE {emote.name}: {error}")
+    else:
+        log(f"  [{done}/{total}] {emote.name:<24} {result['info']:<44} {len(result['webp']) // 1024:>4} KB  {result['seconds']:.1f}s")
+
+
+def cmd_add(args) -> int:
+    t0 = time.perf_counter()
+    assets = Path(args.assets)
+    contents, _ = load_contents(assets)
+    requests = read_sources(args.sources, args.pack, pack_names(contents))
+    log(f"{len(requests)} link-uri citite. Caut emote-urile pe 7TV...")
+    emotes, errors = resolve_all(requests)
+    for e in errors:
+        log(f"  EROARE {e}")
+
+    new, already = split_existing(emotes, contents)
+    if already:
+        names = ", ".join(e.name for e in already[:10])
+        log(f"  sărite {len(already)} deja existente: {names}{' ...' if len(already) > 10 else ''}")
+    if not new:
+        log("Nimic nou de adăugat.")
+        return 0
+    log(f"Descarc și convertesc {len(new)} emote-uri...")
+    converted = convert_all(new, args.jobs, args.margin, not args.no_crop, log_progress)
 
     contents, newline = load_contents(assets)
-    placements, notes = plan(converted, contents)
-    for note in notes:
-        log(f"  ! {note}")
+    placements, skipped = plan(converted, contents)
+    for s in skipped:
+        log(f"  ! {s.reason}")
     if not placements:
         log("Nimic de scris.")
         return 1

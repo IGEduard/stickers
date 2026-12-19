@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Stickere 7TV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+/* Same colors as the app (res/values/colors.xml and values-night). */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#F4FBF8, #0E1513);
+  --side: light-dark(#E9EFEC, #171D1B);
+  --card: light-dark(#FFFFFF, #1B2120);
+  --ink: light-dark(#171D1B, #DDE4E1);
+  --muted: light-dark(#3F4947, #BEC9C6);
+  --line: light-dark(#BEC9C6, #3F4947);
+  --primary: light-dark(#006A60, #82D5C8);
+  --on-primary: light-dark(#FFFFFF, #003731);
+  --tint: light-dark(#CCE8E2, #334B47);
+  --on-tint: light-dark(#05201C, #CCE8E2);
+  --bad: light-dark(#BA1A1A, #FFB4AB);
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 30px; line-height: 1.15; font-weight: 600; }
+h2 { font-size: 18px; font-weight: 600; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+
+.layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); height: 100%; }
+aside { background: var(--side); display: flex; flex-direction: column; overflow: hidden; }
+.tools { padding: 16px 16px 12px; display: grid; gap: 10px; }
+main { overflow-y: auto; padding: 28px clamp(16px, 3vw, 44px) 60px; }
+main > section { max-width: 1240px; }
+
+input, textarea { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; width: 100%; }
+textarea { min-height: 112px; resize: vertical; display: block; }
+.btn { border: 0; border-radius: 20px; padding: 10px 20px; min-height: 42px; background: var(--primary); color: var(--on-primary); font-weight: 600; cursor: pointer; }
+.btn.soft { background: var(--tint); color: var(--on-tint); }
+.btn:disabled { opacity: .45; cursor: default; }
+
+.filter { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.filter button { border: 0; background: none; padding: 7px 4px; cursor: pointer; }
+.filter button[aria-pressed=true] { background: var(--tint); color: var(--on-tint); font-weight: 600; }
+.filter button:focus-visible { outline-offset: -2px; border-radius: 20px; }
+
+#packs { overflow-y: auto; padding: 0 8px 16px; flex: 1; }
+.pack { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 7px 10px; border: 0; border-radius: 12px; background: none; text-align: start; cursor: pointer; }
+.pack:hover { background: color-mix(in srgb, var(--tint) 45%, transparent); }
+.pack[aria-current=true] { background: var(--tint); color: var(--on-tint); }
+.pack img { width: 44px; height: 44px; object-fit: contain; }
+.pack b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pack small { font-size: 13px; opacity: .8; }
+.pack .count { font-variant-numeric: tabular-nums; font-size: 14px; }
+
+.add { background: var(--card); border-radius: 16px; padding: 20px; margin: 22px 0 30px; display: grid; gap: 14px; }
+.fields { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px; }
+label { display: grid; gap: 5px; align-content: start; }
+label > span { font-size: 14px; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.row .grow { flex: 1 1 260px; }
+.errors { color: var(--bad); margin: 0; padding-inline-start: 20px; }
+.errors li { overflow-wrap: anywhere; }
+
+#preview { display: grid; gap: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.card { display: grid; grid-template-columns: 84px minmax(0, 1fr) 32px; gap: 12px; align-items: start; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.card > img { width: 84px; height: 84px; object-fit: contain; }
+.card .edit { display: grid; gap: 6px; }
+.card input { padding: 5px 9px; border-radius: 6px; }
+.card p { font-size: 14px; overflow-wrap: anywhere; }
+.card.off { border-style: dashed; }
+.card.off > img { opacity: .45; }
+.card.off p { color: var(--bad); }
+.x { border: 0; background: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 20px; line-height: 1; }
+.x:hover { background: var(--tint); }
+progress { width: 100%; height: 10px; accent-color: var(--primary); }
+#result { background: var(--tint); color: var(--on-tint); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; }
+#result .errors { color: inherit; }
+.chip { border: 1px solid currentColor; background: none; border-radius: 16px; padding: 4px 12px; cursor: pointer; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.sticker { margin: 0; background: var(--card); border-radius: 12px; padding: 12px; display: grid; gap: 6px; text-align: center; align-content: start; }
+.sticker img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.sticker b { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; line-height: 1.25; }
+.sticker span { font-size: 13px; }
+.sticker.new { outline: 2px solid var(--primary); }
+.sticker.dim { opacity: .28; }
+footer { margin-top: 30px; font-size: 13px; overflow-wrap: anywhere; }
+
+@media (max-width: 820px) {
+  .layout { display: block; height: auto; }
+  #packs { max-height: 38vh; }
+  main { overflow: visible; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Caută un pachet sau un emote" aria-label="Caută un pachet sau un emote">
+      <div class="filter" id="filter" role="group" aria-label="Tip de pachet">
+        <button data-kind="all" aria-pressed="true">Toate</button>
+        <button data-kind="animated" aria-pressed="false">Animate</button>
+        <button data-kind="static" aria-pressed="false">Statice</button>
+      </div>
+      <p class="muted" id="totals"></p>
+    </div>
+    <nav id="packs" aria-label="Pachete"></nav>
+  </aside>
+
+  <main>
+    <section>
+      <h1 id="title">Se încarcă…</h1>
+      <p class="muted" id="meta"></p>
+
+      <form class="add" id="add">
+        <h2>Adaugă emote-uri de pe 7TV</h2>
+        <div class="fields">
+          <label><span>Pachet (existent sau nou)</span>
+            <input id="pack" list="pack-names" autocomplete="off" placeholder="de ex. Cats">
+            <datalist id="pack-names"></datalist>
+          </label>
+          <label><span>Linkuri, câte unul pe rând</span>
+            <textarea id="links" spellcheck="false" placeholder="https://7tv.app/emotes/01F6MQ33FG000FFJ97ZB8MWV52&#10;https://7tv.app/emote-sets/…"></textarea>
+          </label>
+        </div>
+        <div class="row">
+          <button class="btn soft" id="check">Verifică linkurile</button>
+          <p class="muted grow">Animatele și staticele se separă singure. Pentru mai multe pachete deodată, scrie numele pachetului pe un rând și linkurile sub el.</p>
+        </div>
+        <ul class="errors" id="errors" role="alert" hidden></ul>
+        <div id="preview" hidden>
+          <div class="cards" id="cards"></div>
+          <div class="row">
+            <button class="btn" type="button" id="save"></button>
+            <button class="btn soft" type="button" id="clear">Golește lista</button>
+            <p class="muted grow" id="note"></p>
+          </div>
+        </div>
+        <div id="progress" hidden>
+          <p id="step"></p>
+          <progress id="bar" max="1" value="0"></progress>
+        </div>
+        <div id="result" role="status" hidden></div>
+      </form>
+
+      <div class="grid" id="stickers"></div>
+      <footer class="muted" id="footer"></footer>
+    </section>
+  </main>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let data = { packs: [], max: 30, min: 3, assets: "" };
+let items = [];             // checked links, waiting to be added
+let fresh = new Set();      // "pack/file" of the stickers added last
+let kind = "all";
+let busy = false;
+
+/** Builds an element. Text always goes in as text, never as HTML. */
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+/** Romanian count: 1 sticker, 5 stickere, 20 de stickere. */
+function count(n, one, many) {
+  if (n === 1) return `1 ${one}`;
+  const rest = n % 100;
+  return n === 0 || (rest > 0 && rest < 20) ? `${n} ${many}` : `${n} de ${many}`;
+}
+
+const size = bytes => bytes < 1e6 ? `${Math.round(bytes / 1024)} KB`
+  : `${(bytes / 1e6).toLocaleString("ro", { maximumFractionDigits: 1 })} MB`;
+
+async function api(path, body) {
+  let response;
+  try {
+    response = await fetch(path, body && {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("Serverul local nu răspunde. Pornește din nou start_ui.bat.");
+  }
+  const value = await response.json();
+  if (!response.ok) throw new Error(value.error);
+  return value;
+}
+
+const address = (pack, file, version = "") =>
+  `/sticker/${encodeURIComponent(pack)}/${encodeURIComponent(file)}${version && `?v=${version}`}`;
+const current = () => data.packs.find(p => p.id === decodeURIComponent(location.hash.slice(1))) || data.packs[0];
+const query = () => $("search").value.trim().toLowerCase();
+const stickerMatches = (s, q) => `${s.text} ${s.file.replace(/\.webp$/, "")} ${s.emojis.join(" ")}`.toLowerCase().includes(q);
+
+// ------------------------------------------------------------ packs
+
+async function load() {
+  data = await api("/api/packs");
+  const names = new Set(data.packs.map(p => p.name));
+  $("pack-names").replaceChildren(...[...names].map(value => el("option", { value })));
+  $("footer").textContent = `Folder: ${data.assets}`;
+  showPacks();
+  showPack();
+}
+
+function showPacks() {
+  const q = query();
+  const selected = current();
+  const rows = [];
+  for (const p of data.packs) {
+    if (kind !== "all" && p.animated !== (kind === "animated")) continue;
+    const found = q ? p.stickers.filter(s => stickerMatches(s, q)).length : 0;
+    const named = p.name.toLowerCase().includes(q);
+    if (q && !found && !named) continue;
+    const row = el("button", { className: "pack", type: "button", onclick: () => open(p.id) },
+      el("img", { src: address(p.id, p.tray, p.tray_version), alt: "", loading: "lazy" }),
+      el("span", {}, el("b", { textContent: p.name }),
+        el("small", { textContent: q && found ? count(found, "emote găsit", "emote-uri găsite") : p.animated ? "animat" : "static" })),
+      el("span", { className: "count", textContent: `${p.stickers.length}/${data.max}` }));
+    row.setAttribute("aria-current", p === selected);
+    rows.push(row);
+  }
+  $("packs").replaceChildren(...(rows.length ? rows : [el("p", { className: "muted", textContent: "Niciun rezultat." })]));
+  const total = data.packs.reduce((sum, p) => sum + p.stickers.length, 0);
+  $("totals").textContent = `${count(data.packs.length, "pachet", "pachete")}, ${count(total, "sticker", "stickere")}`;
+}
+
+function showPack() {
+  const p = current();
+  if (!p) return;
+  const q = query();
+  const narrowed = q && p.stickers.some(s => stickerMatches(s, q));
+  $("title").textContent = p.name;
+  $("meta").textContent = [
+    p.animated ? "Pachet animat" : "Pachet static",
+    p.stickers.length >= data.max ? `plin, ${count(p.stickers.length, "sticker", "stickere")}` : `${p.stickers.length} din ${count(data.max, "sticker", "stickere")}`,
+    size(p.stickers.reduce((sum, s) => sum + s.size, 0)),
+  ].join(" · ");
+  $("stickers").replaceChildren(...p.stickers.map(s => el("figure", {
+    className: `sticker${fresh.has(`${p.id}/${s.file}`) ? " new" : ""}${narrowed && !stickerMatches(s, q) ? " dim" : ""}`,
+  },
+    el("img", { src: address(p.id, s.file, s.version), alt: s.text, loading: "lazy" }),
+    el("b", { textContent: s.file.replace(/\.webp$/, "") }),
+    el("span", { className: "muted", textContent: `${s.emojis.join(" ")}  ${size(s.size)}` }))));
+}
+
+function open(id) {
+  if (decodeURIComponent(location.hash.slice(1)) === id) return changed();
+  location.hash = encodeURIComponent(id);
+}
+
+function changed() {
+  const p = current();
+  if (p) $("pack").value = p.name;
+  showPacks();
+  showPack();
+  document.querySelector("main").scrollTop = 0;
+  document.querySelector(".pack[aria-current=true]")?.scrollIntoView({ block: "nearest" });
+}
+
+// ------------------------------------------------------------ links
+
+function showErrors(list) {
+  $("errors").hidden = !list.length;
+  $("errors").replaceChildren(...list.map(textContent => el("li", { textContent })));
+}
+
+function setBusy(value) {
+  busy = value;
+  $("check").disabled = value;
+  showItems();
+}
+
+/** "🐱💃" or "🐱 💃" -> ["🐱", "💃"], at most 3. Letters are dropped. */
+function splitEmojis(text) {
+  const parts = [...new Intl.Segmenter("ro", { granularity: "grapheme" }).segment(text)].map(s => s.segment);
+  return parts.filter(s => /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u.test(s)).slice(0, 3);
+}
+
+function showItems() {
+  const ready = items.filter(i => i.status === "new").length;
+  $("preview").hidden = !items.length;
+  $("save").disabled = busy || !ready;
+  $("clear").disabled = busy;
+  $("save").textContent = ready ? `Adaugă ${count(ready, "emote", "emote-uri")}` : "Nimic de adăugat";
+  const left = items.length - ready;
+  $("note").textContent = left ? `${count(left, "emote rămâne", "emote-uri rămân")} pe dinafară, vezi motivul pe fiecare.` : "";
+  $("cards").replaceChildren(...items.map(item => {
+    const name = el("input", { value: item.name, disabled: busy, onchange: () => edit(item, { name: name.value }) });
+    name.setAttribute("aria-label", "Nume");
+    const emojis = el("input", { value: item.emojis.join(" "), disabled: busy, placeholder: "emoji automat",
+      onchange: () => edit(item, { emojis: splitEmojis(emojis.value) }) });
+    emojis.setAttribute("aria-label", `Emoji pentru ${item.name}, maxim 3`);
+    const remove = el("button", { className: "x", type: "button", textContent: "×", disabled: busy, title: "Scoate din listă",
+      onclick: () => { items = items.filter(i => i !== item); replan(); } });
+    remove.setAttribute("aria-label", `Scoate ${item.name} din listă`);
+    const why = {
+      new: `${item.target_new ? "Pachet nou: " : "Merge în "}${item.target}`,
+      exists: `Există deja în ${item.family}. Schimbă-i numele ca să-l adaugi totuși.`,
+      too_few: `${item.family} nu există încă. Un pachet nou are nevoie de minimum ${data.min} stickere ${item.animated ? "animate" : "statice"}.`,
+    }[item.status];
+    return el("div", { className: `card${item.status === "new" ? "" : " off"}` },
+      el("img", { src: item.image, alt: "", referrerPolicy: "no-referrer" }),
+      el("div", { className: "edit" }, name, emojis, el("p", { textContent: why })), remove);
+  }));
+}
+
+function edit(item, change) {
+  Object.assign(item, change);
+  replan();
+}
+
+/** Asks again where everything goes, after the list was changed. */
+async function replan() {
+  if (items.length) {
+    try {
+      items = (await api("/api/plan", { items })).items;
+    } catch (e) {
+      showErrors([e.message]);
+    }
+  }
+  showItems();
+}
+
+$("add").onsubmit = async event => {
+  event.preventDefault();
+  if (busy || !$("links").value.trim()) return $("links").focus();
+  setBusy(true);
+  $("check").textContent = "Verific…";
+  $("result").hidden = true;
+  try {
+    const found = await api("/api/check", { text: $("links").value, pack: $("pack").value });
+    const known = new Set(found.items.map(i => i.id));
+    const before = items.filter(i => !known.has(i.id));
+    items = [...before, ...found.items];
+    if (before.length) await replan();
+    showErrors(found.errors);
+    if (!found.errors.length) $("links").value = "";
+  } catch (e) {
+    showErrors([e.message]);
+  }
+  $("check").textContent = "Verifică linkurile";
+  setBusy(false);
+};
+
+$("links").onkeydown = event => {
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) $("add").requestSubmit();
+};
+
+$("clear").onclick = () => { items = []; showErrors([]); showItems(); };
+
+$("save").onclick = async () => {
+  setBusy(true);
+  showErrors([]);
+  try {
+    await api("/api/add", { items: items.filter(i => i.status === "new") });
+    await follow();
+  } catch (e) {
+    showErrors([e.message]);
+  }
+  setBusy(false);
+};
+
+/** Shows the progress of the running job, then its result. */
+async function follow() {
+  $("progress").hidden = false;
+  try {
+    for (;;) {
+      const job = await api("/api/job");
+      $("step").textContent = job.done ? `Convertite ${job.done} din ${job.total}: ${job.current}` : "Descarc de pe 7TV și convertesc…";
+      $("bar").value = job.total ? job.done / job.total : 0;
+      if (job.state !== "running") {
+        await finish(job);
+        return;
+      }
+      await new Promise(resolve => setTimeout(resolve, 400));
+    }
+  } finally {
+    $("progress").hidden = true;
+  }
+}
+
+async function finish(job) {
+  const added = job.added || [];
+  fresh = new Set(added.map(a => `${a.pack}/${a.file}`));
+  const perPack = new Map();
+  for (const a of added) perPack.set(a.pack, { name: a.pack_name, n: (perPack.get(a.pack)?.n || 0) + 1 });
+  await load();
+  items = items.filter(i => i.status === "too_few");  // still waiting for more links
+  await replan();
+  $("result").hidden = false;
+  $("result").replaceChildren(
+    el("b", { textContent: added.length ? `Am adăugat ${count(added.length, "emote", "emote-uri")}.` : "Nu am adăugat niciun emote." }),
+    el("div", { className: "row" }, ...[...perPack].map(([id, p]) =>
+      el("button", { className: "chip", type: "button", textContent: `${p.name} +${p.n}`, onclick: () => open(id) }))),
+    ...(job.errors?.length ? [el("ul", { className: "errors" }, ...job.errors.map(textContent => el("li", { textContent })))] : []),
+    ...(added.length ? [el("p", { textContent: "Fă build din Android Studio ca să apară în aplicație." })] : []));
+}
+
+// ------------------------------------------------------------ start
+
+$("search").oninput = () => { showPacks(); showPack(); };
+$("filter").onclick = event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  kind = button.dataset.kind;
+  for (const b of $("filter").children) b.setAttribute("aria-pressed", b === button);
+  showPacks();
+};
+window.onhashchange = changed;
+
+(async () => {
+  try {
+    await load();
+    changed();
+    if ((await api("/api/job")).state === "running") {  // the page was reloaded while adding
+      setBusy(true);
+      await follow();
+      setBusy(false);
+    }
+  } catch (e) {
+    $("title").textContent = "Nu pot citi pachetele";
+    showErrors([e.message]);
+  }
+})();
+</script>
+</body>
+</html>

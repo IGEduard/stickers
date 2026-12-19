@@ -14,6 +14,34 @@ pip install -r tools/requirements.txt
 
 Nu mai e nevoie de ffmpeg sau de pluginul AVIF: tool-ul descarcă varianta WebP de pe CDN-ul 7TV.
 
+## Interfața web locală
+
+Dublu-click pe `tools/start_ui.bat` sau:
+
+```powershell
+python tools/7tv_ui.py
+```
+
+Se deschide `http://127.0.0.1:8770` în browser.
+
+- În stânga sunt toate pachetele. Le poți filtra și poți căuta după pachet, emote sau emoji.
+- Click pe un pachet ca să vezi stickerele din el.
+- Lipești link-urile și apeși **Verifică linkurile**. Vezi fiecare emote, pachetul în care ajunge și
+  ce există deja. Aici poți schimba numele și emoji-urile sau poți scoate emote-uri din listă.
+- **Adaugă** le convertește și le scrie în `assets`. Până atunci nu se modifică nimic.
+- Pentru mai multe pachete deodată, scrie numele pachetului pe un rând și link-urile sub el:
+
+```text
+animated cats
+https://7tv.app/emotes/01F6MQ33FG000FFJ97ZB8MWV52
+
+Pepe
+https://7tv.app/emotes/...
+```
+
+Pagina folosește aceleași funcții ca linia de comandă, deci rezultatul e identic. Serverul răspunde
+doar pe calculatorul tău. Îl oprești închizând fereastra lui.
+
 ## Cum arată link-urile
 
 | Ce copiezi din browser | Exemplu |
@@ -41,6 +69,8 @@ https://7tv.app/emotes/...
 
 - `[Cats]` e pachetul. Emote-urile statice merg în `Static_Cats`, cele animate în `Animated_Cats`.
   Tool-ul decide singur ce e static și ce e animat.
+- Un pachet existent poate fi scris oricum: `[cats]`, `[Animated Cats]` sau `animated cats`, fără
+  paranteze. Un pachet nou are nevoie de paranteze sau de `animated`/`static` în față.
 - Dacă pachetul există, emote-urile se adaugă la final și `image_data_version` crește automat,
   ca WhatsApp să reîncarce pachetul.
 - Dacă pachetul are 30 de stickere, continuă în `Static_Cats_2`, `Static_Cats_3` etc.
