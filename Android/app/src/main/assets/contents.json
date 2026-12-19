@@ -469,7 +469,7 @@
       "name": "Animated Anime",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
+      "image_data_version": "4",
       "avoid_cache": false,
       "publisher_email": "",
       "publisher_website": "",
@@ -518,6 +518,27 @@
           "emojis": [
             "❤"
           ]
+        },
+        {
+          "image_file": "Delicacy.webp",
+          "emojis": [
+            "😀"
+          ],
+          "accessibility_text": "Delicacy"
+        },
+        {
+          "image_file": "ShigureJam.webp",
+          "emojis": [
+            "💃"
+          ],
+          "accessibility_text": "ShigureJam"
+        },
+        {
+          "image_file": "NICONICONII.webp",
+          "emojis": [
+            "😀"
+          ],
+          "accessibility_text": "NICONICONII"
         }
       ]
     },
@@ -723,7 +744,7 @@
       "name": "Animated Cats 2",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
-      "image_data_version": "2",
+      "image_data_version": "3",
       "avoid_cache": false,
       "publisher_email": "",
       "publisher_website": "",
@@ -838,6 +859,13 @@
             "🧺"
           ],
           "accessibility_text": "CATBEDOINGTHELAUNDRY"
+        },
+        {
+          "image_file": "scuba.webp",
+          "emojis": [
+            "😀"
+          ],
+          "accessibility_text": "scuba"
         }
       ]
     },
@@ -1177,7 +1205,7 @@
       "name": "Animated K-pop",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
+      "image_data_version": "4",
       "avoid_cache": false,
       "publisher_email": "",
       "publisher_website": "",
@@ -1244,6 +1272,48 @@
           "emojis": [
             "❤"
           ]
+        },
+        {
+          "image_file": "hanniKiss.webp",
+          "emojis": [
+            "❤"
+          ],
+          "accessibility_text": "hanniKiss"
+        },
+        {
+          "image_file": "haerinZip.webp",
+          "emojis": [
+            "😀"
+          ],
+          "accessibility_text": "haerinZip"
+        },
+        {
+          "image_file": "giselleLoser.webp",
+          "emojis": [
+            "😀"
+          ],
+          "accessibility_text": "giselleLoser"
+        },
+        {
+          "image_file": "ning.webp",
+          "emojis": [
+            "😀"
+          ],
+          "accessibility_text": "ning"
+        },
+        {
+          "image_file": "winterNO.webp",
+          "emojis": [
+            "👎"
+          ],
+          "accessibility_text": "winterNO"
+        },
+        {
+          "image_file": "scubarina.webp",
+          "emojis": [
+            "😀"
+          ],
+          "accessibility_text": "scubarina"
         }
       ]
     },
@@ -1285,7 +1355,7 @@
       "name": "Animated League of Legends",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
+      "image_data_version": "2",
       "avoid_cache": false,
       "publisher_email": "",
       "publisher_website": "",
@@ -1316,6 +1386,13 @@
           "emojis": [
             "❤"
           ]
+        },
+        {
+          "image_file": "AhriSway.webp",
+          "emojis": [
+            "😀"
+          ],
+          "accessibility_text": "AhriSway"
         }
       ]
     },
@@ -1363,7 +1440,7 @@
       "name": "Animated NymN",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
+      "image_data_version": "2",
       "avoid_cache": false,
       "publisher_email": "",
       "publisher_website": "",
@@ -1388,6 +1465,20 @@
           "emojis": [
             "❤"
           ]
+        },
+        {
+          "image_file": "ApolloWake.webp",
+          "emojis": [
+            "😀"
+          ],
+          "accessibility_text": "ApolloWake"
+        },
+        {
+          "image_file": "NymnPretendingToEnjoyHisCrappyRemix.webp",
+          "emojis": [
+            "😀"
+          ],
+          "accessibility_text": "NymnPretendingToEnjoyHisCrappyRemix"
         }
       ]
     },
