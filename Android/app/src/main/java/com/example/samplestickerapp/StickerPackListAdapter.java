@@ -86,7 +86,7 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
         viewHolder.animatedStickerPackIndicator.setVisibility(pack.animatedStickerPack ? View.VISIBLE : View.GONE);
 
         final int traySize = context.getResources().getDimensionPixelSize(R.dimen.sticker_pack_list_item_tray_size);
-        StickerImageLoader.load(viewHolder.trayView, StickerPackLoader.getStickerAssetUri(pack.identifier, pack.trayImageFile), traySize, false);
+        StickerImageLoader.load(viewHolder.trayView, StickerPackLoader.getStickerAssetUri(pack.identifier, pack.trayImageFile), traySize);
 
         viewHolder.container.setOnClickListener(view -> {
             Intent intent = new Intent(view.getContext(), StickerPackDetailsActivity.class);
@@ -114,7 +114,7 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
                 continue;
             }
             rowImage.setVisibility(View.VISIBLE);
-            StickerImageLoader.load(rowImage, StickerPackLoader.getStickerAssetUri(pack.identifier, pack.getStickers().get(i).imageFileName), previewSize, false);
+            StickerImageLoader.load(rowImage, StickerPackLoader.getStickerAssetUri(pack.identifier, pack.getStickers().get(i).imageFileName), previewSize);
             final LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) rowImage.getLayoutParams();
             final int rightMargin = i != count - 1 ? Math.max(minMarginBetweenImages, 0) : 0;
             if (lp.rightMargin != rightMargin) {

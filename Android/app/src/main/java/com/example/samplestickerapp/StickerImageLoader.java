@@ -14,26 +14,31 @@ import androidx.annotation.NonNull;
 
 import com.facebook.drawee.backends.pipeline.Fresco;
 import com.facebook.drawee.view.SimpleDraweeView;
+import com.facebook.imagepipeline.common.ImageDecodeOptions;
 import com.facebook.imagepipeline.common.ResizeOptions;
 import com.facebook.imagepipeline.request.ImageRequest;
 import com.facebook.imagepipeline.request.ImageRequestBuilder;
 
 /**
  * Loads sticker images at the size they are displayed. Stickers are 512x512; decoding them at
- * full size for 50dp previews wastes memory and makes scrolling stutter.
+ * full size for 50dp previews wastes memory and makes scrolling stutter. Animated stickers show
+ * their first frame; {@link AnimatedStickerDrawable} is the one that plays them.
  */
 final class StickerImageLoader {
+    /** Without this, Fresco renders the first frame of an animation on the UI thread. */
+    private static final ImageDecodeOptions STATIC_IMAGE = ImageDecodeOptions.newBuilder().setForceStaticImage(true).build();
+
     private StickerImageLoader() {
     }
 
-    static void load(@NonNull SimpleDraweeView view, @NonNull Uri uri, int sizePx, boolean autoPlayAnimations) {
+    static void load(@NonNull SimpleDraweeView view, @NonNull Uri uri, int sizePx) {
         final ImageRequest request = ImageRequestBuilder.newBuilderWithSource(uri)
                 .setResizeOptions(new ResizeOptions(sizePx, sizePx))
+                .setImageDecodeOptions(STATIC_IMAGE)
                 .build();
         view.setController(Fresco.newDraweeControllerBuilder()
                 .setImageRequest(request)
                 .setOldController(view.getController())
-                .setAutoPlayAnimations(autoPlayAnimations)
                 .build());
     }
 }

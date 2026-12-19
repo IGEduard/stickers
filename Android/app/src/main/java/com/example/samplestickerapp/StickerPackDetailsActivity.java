@@ -50,8 +50,6 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
 
     private RecyclerView recyclerView;
     private GridLayoutManager layoutManager;
-    private StickerPreviewAdapter stickerPreviewAdapter;
-    private int numColumns;
     private View addButton;
     private View alreadyAddedText;
     private View addContainer;
@@ -102,23 +100,23 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         layoutManager = new GridLayoutManager(this, 1);
         recyclerView = findViewById(R.id.sticker_list);
         recyclerView.setLayoutManager(layoutManager);
+        final int imageSize = getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_size);
+        final StickerPreviewAdapter stickerPreviewAdapter = new StickerPreviewAdapter(getLayoutInflater(), R.drawable.sticker_error, imageSize, getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_padding), stickerPack, expandedStickerView);
         recyclerView.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
             @Override
             public void onGlobalLayout() {
-                setNumColumns(recyclerView.getWidth() / recyclerView.getContext().getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_size));
                 recyclerView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                // The adapter is set only once the number of columns is known, so every sticker is loaded once.
+                layoutManager.setSpanCount(Math.max(1, recyclerView.getWidth() / imageSize));
+                recyclerView.setAdapter(stickerPreviewAdapter);
             }
         });
         recyclerView.addOnScrollListener(dividerScrollListener);
         divider = findViewById(R.id.divider);
-        if (stickerPreviewAdapter == null) {
-            stickerPreviewAdapter = new StickerPreviewAdapter(getLayoutInflater(), R.drawable.sticker_error, getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_size), getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_padding), stickerPack, expandedStickerView);
-            recyclerView.setAdapter(stickerPreviewAdapter);
-        }
         packNameTextView.setText(stickerPack.name);
         packPublisherTextView.setText(stickerPack.publisher);
         StickerImageLoader.load(packTrayIcon, StickerPackLoader.getStickerAssetUri(stickerPack.identifier, stickerPack.trayImageFile),
-                getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_tray_size), false);
+                getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_tray_size));
         packSizeTextView.setText(Formatter.formatFileSize(this, stickerPack.getTotalSize()));
         addButton.setOnClickListener(v -> addStickerPackToWhatsApp(stickerPack.identifier, stickerPack.name));
         if (getSupportActionBar() != null) {
@@ -126,16 +124,6 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
             getSupportActionBar().setTitle(showUpButton ? getResources().getString(R.string.title_activity_sticker_pack_details_multiple_pack) : getResources().getQuantityString(R.plurals.title_activity_sticker_packs_list, 1));
         }
         findViewById(R.id.sticker_pack_animation_indicator).setVisibility(stickerPack.animatedStickerPack ? View.VISIBLE : View.GONE);
-    }
-
-    private void setNumColumns(int numColumns) {
-        if (this.numColumns != numColumns) {
-            layoutManager.setSpanCount(numColumns);
-            this.numColumns = numColumns;
-            if (stickerPreviewAdapter != null) {
-                stickerPreviewAdapter.notifyDataSetChanged();
-            }
-        }
     }
 
     private final RecyclerView.OnScrollListener dividerScrollListener = new RecyclerView.OnScrollListener() {

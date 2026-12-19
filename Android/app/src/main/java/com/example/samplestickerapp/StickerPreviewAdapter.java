@@ -8,18 +8,17 @@
 
 package com.example.samplestickerapp;
 
-import android.net.Uri;
+import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.facebook.drawee.backends.pipeline.Fresco;
-import com.facebook.drawee.interfaces.DraweeController;
 import com.facebook.drawee.view.SimpleDraweeView;
 
 public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewViewHolder> {
@@ -32,7 +31,7 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
 
     private final int cellSize;
     private final int cellPadding;
-    private final int errorResource;
+    private final Drawable errorDrawable;
     private final SimpleDraweeView expandedStickerPreview;
 
     private final LayoutInflater layoutInflater;
@@ -52,7 +51,7 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
         this.cellSize = cellSize;
         this.cellPadding = cellPadding;
         this.layoutInflater = layoutInflater;
-        this.errorResource = errorResource;
+        this.errorDrawable = ContextCompat.getDrawable(layoutInflater.getContext(), errorResource);
         this.stickerPack = stickerPack;
         this.expandedStickerPreview = expandedStickerView;
         submitList(stickerPack.getStickers());
@@ -78,10 +77,26 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
     public void onBindViewHolder(@NonNull final StickerPreviewViewHolder stickerPreviewViewHolder, final int i) {
         Sticker sticker = getItem(i);
         // Decoded at cell size; animated stickers play right in the grid.
-        StickerImageLoader.load(stickerPreviewViewHolder.stickerPreviewView,
-                StickerPackLoader.getStickerAssetUri(stickerPack.identifier, sticker.imageFileName),
-                cellSize - 2 * cellPadding, stickerPack.animatedStickerPack);
+        final int imageSize = cellSize - 2 * cellPadding;
+        if (stickerPack.animatedStickerPack) {
+            stickerPreviewViewHolder.stickerPreviewView.setImageDrawable(createAnimatedDrawable(sticker, imageSize));
+        } else {
+            StickerImageLoader.load(stickerPreviewViewHolder.stickerPreviewView,
+                    StickerPackLoader.getStickerAssetUri(stickerPack.identifier, sticker.imageFileName), imageSize);
+        }
         stickerPreviewViewHolder.stickerPreviewView.setOnClickListener(v -> expandPreview(stickerPreviewViewHolder.getBindingAdapterPosition(), stickerPreviewViewHolder.stickerPreviewView));
+    }
+
+    @Override
+    public void onViewRecycled(@NonNull final StickerPreviewViewHolder stickerPreviewViewHolder) {
+        super.onViewRecycled(stickerPreviewViewHolder);
+        if (stickerPack.animatedStickerPack) {
+            stickerPreviewViewHolder.stickerPreviewView.setImageDrawable(null);
+        }
+    }
+
+    private Drawable createAnimatedDrawable(@NonNull final Sticker sticker, final int sizePx) {
+        return new AnimatedStickerDrawable(layoutInflater.getContext().getContentResolver(), stickerPack.identifier, sticker.imageFileName, sizePx, errorDrawable);
     }
 
     @Override
@@ -178,13 +193,13 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
         if (expandedStickerPreview != null) {
             positionExpandedStickerPreview(position);
 
-            final Uri stickerAssetUri = StickerPackLoader.getStickerAssetUri(stickerPack.identifier, getItem(position).imageFileName);
-            DraweeController controller = Fresco.newDraweeControllerBuilder()
-                    .setUri(stickerAssetUri)
-                    .setOldController(expandedStickerPreview.getController())
-                    .setAutoPlayAnimations(true)
-                    .build();
-            expandedStickerPreview.setController(controller);
+            final Sticker sticker = getItem(position);
+            if (stickerPack.animatedStickerPack) {
+                expandedStickerPreview.setImageDrawable(createAnimatedDrawable(sticker, expandedStickerPreview.getWidth()));
+            } else {
+                StickerImageLoader.load(expandedStickerPreview,
+                        StickerPackLoader.getStickerAssetUri(stickerPack.identifier, sticker.imageFileName), expandedStickerPreview.getWidth());
+            }
 
             expandedStickerPreview.setVisibility(View.VISIBLE);
             recyclerView.setAlpha(EXPANDED_STICKER_PREVIEW_BACKGROUND_ALPHA);
@@ -197,6 +212,9 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
         if (isStickerPreviewExpanded() && expandedStickerPreview != null) {
             clickedStickerPreview.setVisibility(View.VISIBLE);
             expandedStickerPreview.setVisibility(View.INVISIBLE);
+            if (stickerPack.animatedStickerPack) {
+                expandedStickerPreview.setImageDrawable(null);
+            }
             recyclerView.setAlpha(COLLAPSED_STICKER_PREVIEW_BACKGROUND_ALPHA);
         }
     }
