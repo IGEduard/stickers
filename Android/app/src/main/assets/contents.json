@@ -526,7 +526,7 @@
       "name": "Animated Cats",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
+      "image_data_version": "2",
       "avoid_cache": false,
       "publisher_email": "",
       "publisher_website": "",
@@ -701,6 +701,20 @@
           "emojis": [
             "❤"
           ]
+        },
+        {
+          "image_file": "HUSS.webp",
+          "emojis": [
+            "🐱"
+          ],
+          "accessibility_text": "HUSS"
+        },
+        {
+          "image_file": "popCat.webp",
+          "emojis": [
+            "🐱"
+          ],
+          "accessibility_text": "popCat"
         }
       ]
     },
@@ -709,7 +723,7 @@
       "name": "Animated Cats 2",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
+      "image_data_version": "2",
       "avoid_cache": false,
       "publisher_email": "",
       "publisher_website": "",
@@ -800,6 +814,30 @@
           "emojis": [
             "❤"
           ]
+        },
+        {
+          "image_file": "happie.webp",
+          "emojis": [
+            "🐱",
+            "💃"
+          ],
+          "accessibility_text": "happie"
+        },
+        {
+          "image_file": "CatDriving.webp",
+          "emojis": [
+            "🐱",
+            "🚗"
+          ],
+          "accessibility_text": "CatDriving"
+        },
+        {
+          "image_file": "CATBEDOINGTHELAUNDRY.webp",
+          "emojis": [
+            "🐱",
+            "🧺"
+          ],
+          "accessibility_text": "CATBEDOINGTHELAUNDRY"
         }
       ]
     },
@@ -808,7 +846,7 @@
       "name": "Animated Dance",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
+      "image_data_version": "2",
       "avoid_cache": false,
       "publisher_email": "",
       "publisher_website": "",
@@ -839,6 +877,31 @@
           "emojis": [
             "❤"
           ]
+        },
+        {
+          "image_file": "Sway.webp",
+          "emojis": [
+            "💃",
+            "🐱"
+          ],
+          "accessibility_text": "Sway"
+        },
+        {
+          "image_file": "dancer.webp",
+          "emojis": [
+            "💃",
+            "🐱",
+            "🎅"
+          ],
+          "accessibility_text": "dancer"
+        },
+        {
+          "image_file": "CatTime3.webp",
+          "emojis": [
+            "💃",
+            "🐱"
+          ],
+          "accessibility_text": "CatTime3"
         }
       ]
     },
@@ -1678,7 +1741,7 @@
       "name": "7TV",
       "publisher": "Eduard",
       "tray_image_file": "tray_image.png",
-      "image_data_version": "1",
+      "image_data_version": "2",
       "avoid_cache": false,
       "publisher_email": "",
       "publisher_website": "",
@@ -1811,6 +1874,13 @@
           "emojis": [
             "❤"
           ]
+        },
+        {
+          "image_file": "o.webp",
+          "emojis": [
+            "😀"
+          ],
+          "accessibility_text": "o"
         }
       ]
     },
@@ -3751,4 +3821,3 @@
     }
   ]
 }
-
