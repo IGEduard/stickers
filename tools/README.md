@@ -28,7 +28,13 @@ Se deschide `http://127.0.0.1:8770` în browser.
 - Click pe un pachet ca să vezi stickerele din el.
 - Lipești link-urile și apeși **Verifică linkurile**. Vezi fiecare emote, pachetul în care ajunge și
   ce există deja. Aici poți schimba numele și emoji-urile sau poți scoate emote-uri din listă.
-- **Adaugă** le convertește și le scrie în `assets`. Până atunci nu se modifică nimic.
+- **Adaugă** le convertește și le scrie în `assets`. Până atunci nu se adaugă nimic.
+- Ca să ștergi stickere, dă click pe ele în pachet și apeși **Șterge**. Dacă le alegi pe toate,
+  dispare tot pachetul. Altfel trebuie să rămână minim 3 (cerință WhatsApp).
+  - **Anulează ștergerea** pune la loc ultima ștergere, cât timp serverul e pornit.
+  - Fișierele șterse rămân în `tools/.trash` (ignorat de git), cu emoji-urile lor în `removed.json`.
+    Poți goli folderul când vrei.
+  - Iconița pachetului nu se schimbă, chiar dacă ștergi stickerul din care a fost făcută.
 - Pentru mai multe pachete deodată, scrie numele pachetului pe un rând și link-urile sub el:
 
 ```text

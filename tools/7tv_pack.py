@@ -24,6 +24,7 @@ import json
 import math
 import os
 import re
+import shutil
 import statistics
 import struct
 import sys
@@ -55,6 +56,7 @@ ROOT = Path(__file__).resolve().parent
 DEFAULT_ASSETS = ROOT.parent / "Android" / "app" / "src" / "main" / "assets"
 CACHE_DIR = ROOT / ".cache"
 OUTPUT_DIR = ROOT / "output"
+TRASH_DIR = ROOT / ".trash"
 API = "https://7tv.io/v3"
 USER_AGENT = "7tv-whatsapp-sticker-tool/1.0"
 
@@ -750,6 +752,115 @@ def write(placements: list[Placement], contents: dict, newline: str, assets: Pat
             pl.pack["image_data_version"] = bump_version(pl.pack.get("image_data_version", "1"))
     contents["sticker_packs"].sort(key=lambda p: p["identifier"].lower())
     save_contents(assets, contents, newline)
+
+
+@dataclass
+class Removal:
+    """What remove() took out, enough for restore() to put it back."""
+    identifier: str
+    name: str
+    trash: Path
+    stickers: list[tuple[int, dict]]  # (position in the pack, entry of contents.json)
+    old_version: str
+    new_version: str
+    pack: dict | None = None  # the pack's entry without stickers, if the whole pack was removed
+    pack_index: int = 0
+
+
+def remove(assets: Path, identifier: str, files: set[str]) -> Removal:
+    """Removes stickers from a pack, or the whole pack if all of them are given.
+    The files are moved to tools/.trash, because stickers not committed yet exist nowhere else."""
+    contents, newline = load_contents(assets)
+    packs = contents["sticker_packs"]
+    index = next((i for i, p in enumerate(packs) if p["identifier"] == identifier), None)
+    pack = packs[index] if index is not None else None
+    if not files or pack is None or not files <= {s["image_file"] for s in pack["stickers"]}:
+        raise ValueError("Pachetul s-a schimbat între timp. Reîncarcă pagina și încearcă din nou.")
+    removed = [(i, s) for i, s in enumerate(pack["stickers"]) if s["image_file"] in files]
+    left = [s for s in pack["stickers"] if s["image_file"] not in files]
+    if left and len(left) < PACK_MIN:
+        raise ValueError(f"În pachet trebuie să rămână minimum {PACK_MIN} stickere (cerință WhatsApp).")
+    if not left and len(packs) == 1:
+        raise ValueError("E ultimul pachet, iar aplicația are nevoie de cel puțin unul.")
+
+    version = pack["image_data_version"]
+    removal = Removal(identifier, pack["name"], new_trash_folder(identifier), removed, version,
+                      bump_version(version) if left else version)
+    names = [s["image_file"] for _, s in removed]
+    if left:
+        pack.update(stickers=left, image_data_version=removal.new_version)
+    else:
+        removal.pack = {**pack, "stickers": []}
+        removal.pack_index = index
+        names.append(pack["tray_image_file"])
+        del packs[index]
+
+    # Copy, update the list, and only then delete: whatever fails, no listed file is ever missing.
+    folder = assets / identifier
+    for name in names:
+        if (folder / name).is_file():
+            shutil.copy2(folder / name, removal.trash / name)
+    (removal.trash / "removed.json").write_text(
+        json.dumps({"pack": identifier, "stickers": [s for _, s in removed]}, indent=2, ensure_ascii=False), encoding="utf-8")
+    save_contents(assets, contents, newline)
+    for name in names:
+        delete_file(folder / name)
+    if not left and folder.is_dir() and not any(folder.iterdir()):
+        folder.rmdir()
+    return removal
+
+
+def delete_file(path: Path) -> None:
+    """Windows refuses to delete a file while something is reading it, so try for a moment."""
+    for _ in range(10):
+        try:
+            return path.unlink(missing_ok=True)
+        except PermissionError:
+            time.sleep(0.1)
+    log(f"  avertisment: nu am putut șterge {path}; nu mai e în contents.json, îl poți șterge tu")
+
+
+def new_trash_folder(identifier: str) -> Path:
+    base = TRASH_DIR / f"{time.strftime('%Y-%m-%d_%H-%M-%S')}_{identifier}"
+    for n in range(1, 1000):
+        folder = base if n == 1 else base.with_name(f"{base.name}_{n}")
+        try:
+            folder.mkdir(parents=True)
+            return folder
+        except FileExistsError:
+            continue
+    raise RuntimeError(f"nu pot crea {base}")
+
+
+def restore(assets: Path, removal: Removal) -> None:
+    """Undoes remove(), also when other stickers were added or removed since then."""
+    contents, newline = load_contents(assets)
+    packs = contents["sticker_packs"]
+    pack = next((p for p in packs if p["identifier"] == removal.identifier), None)
+    if pack is None:
+        if removal.pack is None:
+            raise ValueError(f"Pachetul {removal.name} nu mai există.")
+        pack = {**removal.pack, "stickers": []}
+        packs.insert(min(removal.pack_index, len(packs)), pack)
+    taken = {s["image_file"].lower() for s in pack["stickers"]}
+    if len(taken) + len(removal.stickers) > PACK_MAX:
+        raise ValueError(f"Nu mai e loc în {removal.name}: un pachet are maximum {PACK_MAX} de stickere.")
+    for position, sticker in removal.stickers:
+        if sticker["image_file"].lower() in taken:
+            raise ValueError(f"În {removal.name} există deja alt {sticker['image_file']}.")
+        pack["stickers"].insert(position, sticker)
+    # Nobody can have seen the version in between, unless the pack was changed again.
+    unchanged = pack["image_data_version"] == removal.new_version
+    pack["image_data_version"] = removal.old_version if unchanged else bump_version(pack["image_data_version"])
+
+    folder = assets / removal.identifier
+    folder.mkdir(exist_ok=True)
+    names = [f.name for f in removal.trash.iterdir() if f.name != "removed.json"]
+    for name in names:
+        if name != pack["tray_image_file"] or not (folder / name).is_file():
+            shutil.copy2(removal.trash / name, folder / name)
+    save_contents(assets, contents, newline)
+    shutil.rmtree(removal.trash, ignore_errors=True)
 
 
 def write_preview(placements: list[Placement]) -> Path:

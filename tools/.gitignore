@@ -1,4 +1,5 @@
 .cache/
+.trash/
 output/
 emotes.txt
 __pycache__/

@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-Local web page for the sticker packs: shows every pack and its stickers, and adds 7TV links.
+Local web page for the sticker packs: shows every pack and its stickers, adds 7TV links and
+removes stickers.
 
     python tools/7tv_ui.py            opens http://127.0.0.1:8770 in the browser
     tools/start_ui.bat                same thing, with a double click
 
 Only a page on top of 7tv_pack.py: same conversion, same checks. It listens on this computer
-only, and changes nothing until "Adaugă" is pressed.
+only, and changes nothing until "Adaugă" or "Șterge" is pressed.
 """
 from __future__ import annotations
 
@@ -58,6 +59,8 @@ class App:
         self.assets = assets
         self.jobs = jobs
         self.lock = threading.Lock()
+        self.write_lock = threading.Lock()  # held from reading contents.json until it is written back
+        self.removal: tv.Removal | None = None  # the last one, for undo
         self.emotes: dict[str, tv.Emote] = {}  # found by check(), used again by plan() and add()
         self.job: dict = {"state": "idle"}
 
@@ -170,11 +173,13 @@ class App:
             contents, _ = tv.load_contents(self.assets)
             new, _ = tv.split_existing(self.from_items(items), contents)
             converted = tv.convert_all(new, self.jobs, 16, True, progress)
-            contents, newline = tv.load_contents(self.assets)
-            placements, skipped = tv.plan(converted, contents)
+            with self.write_lock:
+                contents, newline = tv.load_contents(self.assets)
+                placements, skipped = tv.plan(converted, contents)
+                if placements:
+                    tv.write(placements, contents, newline, self.assets)
             job["errors"] += [s.reason for s in skipped]
             if placements:
-                tv.write(placements, contents, newline, self.assets)
                 errors, _ = tv.validate(self.assets, only={pl.pack["identifier"] for pl in placements})
                 job["errors"] += errors
             added = [{"pack": pl.pack["identifier"], "pack_name": pl.pack["name"], "pack_new": pl.is_new,
@@ -185,6 +190,25 @@ class App:
             traceback.print_exc()
             job["errors"].append(str(e) or type(e).__name__)
             job.update(state="done", added=[])
+
+
+    # ----------------------------------------------------------------- remove
+
+    def remove(self, identifier: str, files: list[str]) -> dict:
+        with self.write_lock:
+            self.removal = tv.remove(self.assets, identifier, set(files))
+        tv.log(f"Șterse din {identifier}: {', '.join(files)} (copie în {self.removal.trash})")
+        return {"undo": self.removal.trash.name, "pack": identifier, "name": self.removal.name,
+                "count": len(files), "pack_removed": self.removal.pack is not None}
+
+    def undo(self, trash_name: str) -> dict:
+        with self.write_lock:
+            if self.removal is None or self.removal.trash.name != trash_name:
+                raise UserError("Ștergerea asta nu mai poate fi anulată de aici. Fișierele sunt în tools/.trash.")
+            tv.restore(self.assets, self.removal)
+            identifier, self.removal = self.removal.identifier, None
+        tv.log(f"Ștergere anulată în {identifier}")
+        return {"pack": identifier}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -258,7 +282,9 @@ class Handler(BaseHTTPRequestHandler):
         raw = self.rfile.read(length)
         actions = {"/api/check": lambda b: self.app.check(b),
                    "/api/plan": lambda b: {"items": self.app.plan(b["items"])},
-                   "/api/add": lambda b: self.app.add(b["items"])}
+                   "/api/add": lambda b: self.app.add(b["items"]),
+                   "/api/remove": lambda b: self.app.remove(b["pack"], b["files"]),
+                   "/api/undo": lambda b: self.app.undo(b["undo"])}
         action = actions.get(self.path)
         if not action:
             return self.send_json({"error": "not found"}, HTTPStatus.NOT_FOUND)
