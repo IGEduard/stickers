@@ -10,6 +10,7 @@ package com.example.samplestickerapp;
 
 import android.content.ContentResolver;
 import android.content.Context;
+import android.content.res.AssetFileDescriptor;
 import android.database.Cursor;
 import android.net.Uri;
 import android.text.TextUtils;
@@ -46,6 +47,7 @@ class StickerPackLoader {
     /**
      * Get the list of bundled sticker packs from the sticker content provider. The packs made by the
      * user are read from {@link UserPackStore}, so a problem with one of them never stops the app from opening.
+     * The stickers are not validated here, because that reads all of them; see EntryActivity.
      */
     @NonNull
     static ArrayList<StickerPack> fetchStickerPacks(Context context) throws IllegalStateException {
@@ -68,7 +70,6 @@ class StickerPackLoader {
         for (StickerPack stickerPack : stickerPackList) {
             final List<Sticker> stickers = getStickersForPack(context, stickerPack);
             stickerPack.setStickers(stickers);
-            StickerPackValidator.verifyStickerPackValidity(context, stickerPack);
         }
         return stickerPackList;
     }
@@ -77,13 +78,12 @@ class StickerPackLoader {
     private static List<Sticker> getStickersForPack(Context context, StickerPack stickerPack) {
         final List<Sticker> stickers = fetchFromContentProviderForStickers(stickerPack.identifier, context.getContentResolver());
         for (Sticker sticker : stickers) {
-            final byte[] bytes;
-            try {
-                bytes = fetchStickerAsset(stickerPack.identifier, sticker.imageFileName, context.getContentResolver());
-                if (bytes.length <= 0) {
-                    throw new IllegalStateException("Asset file is empty, pack: " + stickerPack.name + ", sticker: " + sticker.imageFileName);
+            // The size comes from the file descriptor: reading every sticker made the app slow to open.
+            try (AssetFileDescriptor file = context.getContentResolver().openAssetFileDescriptor(getStickerAssetUri(stickerPack.identifier, sticker.imageFileName), "r")) {
+                if (file == null || file.getLength() <= 0) {
+                    throw new IllegalStateException("Asset file is missing or empty, pack: " + stickerPack.name + ", sticker: " + sticker.imageFileName);
                 }
-                sticker.setSize(bytes.length);
+                sticker.setSize(file.getLength());
             } catch (IOException | IllegalArgumentException e) {
                 throw new IllegalStateException("Asset file doesn't exist. pack: " + stickerPack.name + ", sticker: " + sticker.imageFileName, e);
             }
