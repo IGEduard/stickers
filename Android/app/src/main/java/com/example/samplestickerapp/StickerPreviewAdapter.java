@@ -14,6 +14,7 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
@@ -35,6 +36,8 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
     private final SimpleDraweeView expandedStickerPreview;
 
     private final LayoutInflater layoutInflater;
+    @Nullable
+    private OnStickerLongClickedListener longClickListener;
     private RecyclerView recyclerView;
     private View clickedStickerPreview;
     float expandedViewLeftX;
@@ -55,6 +58,14 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
         this.stickerPack = stickerPack;
         this.expandedStickerPreview = expandedStickerView;
         submitList(stickerPack.getStickers());
+    }
+
+    interface OnStickerLongClickedListener {
+        void onStickerLongClicked(Sticker sticker);
+    }
+
+    void setOnStickerLongClickedListener(@NonNull OnStickerLongClickedListener listener) {
+        longClickListener = listener;
     }
 
     @NonNull
@@ -85,6 +96,12 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
                     StickerPackLoader.getStickerAssetUri(stickerPack.identifier, sticker.imageFileName), imageSize);
         }
         stickerPreviewViewHolder.stickerPreviewView.setOnClickListener(v -> expandPreview(stickerPreviewViewHolder.getBindingAdapterPosition(), stickerPreviewViewHolder.stickerPreviewView));
+        if (longClickListener != null) {
+            stickerPreviewViewHolder.stickerPreviewView.setOnLongClickListener(v -> {
+                longClickListener.onStickerLongClicked(sticker);
+                return true;
+            });
+        }
     }
 
     @Override

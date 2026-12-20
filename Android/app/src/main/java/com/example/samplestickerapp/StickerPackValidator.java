@@ -37,9 +37,9 @@ class StickerPackValidator {
     private static final int EMOJI_MIN_LIMIT = 1;
     private static final int IMAGE_HEIGHT = 512;
     private static final int IMAGE_WIDTH = 512;
-    private static final int STICKER_SIZE_MIN = 3;
-    private static final int STICKER_SIZE_MAX = 30;
-    private static final int CHAR_COUNT_MAX = 128;
+    static final int STICKER_SIZE_MIN = 3;
+    static final int STICKER_SIZE_MAX = 30;
+    static final int CHAR_COUNT_MAX = 128;
     private static final long KB_IN_BYTES = 1024;
     private static final int TRAY_IMAGE_FILE_SIZE_MAX_KB = 50;
     private static final int TRAY_IMAGE_DIMENSION_MIN = 24;

@@ -18,12 +18,14 @@ import android.content.res.AssetManager;
 import android.database.Cursor;
 import android.database.MatrixCursor;
 import android.net.Uri;
+import android.os.ParcelFileDescriptor;
 import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -99,6 +101,10 @@ public class StickerContentProvider extends ContentProvider {
             }
         }
 
+        //the packs made by the user change while the app runs, so any name matches here and is checked when the file is opened.
+        MATCHER.addURI(authority, STICKERS_ASSET + "/*/" + UserPackStore.TRAY_FILE, STICKER_PACK_TRAY_ICON_CODE);
+        MATCHER.addURI(authority, STICKERS_ASSET + "/*/*", STICKERS_ASSET_CODE);
+
         return true;
     }
 
@@ -163,18 +169,35 @@ public class StickerContentProvider extends ContentProvider {
     }
 
     private Cursor getPackForAllStickerPacks(@NonNull Uri uri) {
-        return getStickerPackInfo(uri, getStickerPackList());
+        final List<StickerPack> allPacks = new ArrayList<>(getStickerPackList());
+        for (StickerPack userPack : getUserPackStore().getPacks()) {
+            if (UserPackStore.isComplete(userPack)) {
+                allPacks.add(userPack);
+            }
+        }
+        return getStickerPackInfo(uri, allPacks);
     }
 
     private Cursor getCursorForSingleStickerPack(@NonNull Uri uri) {
-        final String identifier = uri.getLastPathSegment();
+        final StickerPack stickerPack = findPack(uri.getLastPathSegment());
+        return getStickerPackInfo(uri, stickerPack == null ? new ArrayList<>() : Collections.singletonList(stickerPack));
+    }
+
+    @Nullable
+    private StickerPack findPack(@NonNull String identifier) {
+        if (UserPackStore.isUserPack(identifier)) {
+            return getUserPackStore().getPack(identifier);
+        }
         for (StickerPack stickerPack : getStickerPackList()) {
             if (identifier.equals(stickerPack.identifier)) {
-                return getStickerPackInfo(uri, Collections.singletonList(stickerPack));
+                return stickerPack;
             }
         }
+        return null;
+    }
 
-        return getStickerPackInfo(uri, new ArrayList<>());
+    private UserPackStore getUserPackStore() {
+        return UserPackStore.get(Objects.requireNonNull(getContext()));
     }
 
     @NonNull
@@ -217,13 +240,11 @@ public class StickerContentProvider extends ContentProvider {
 
     @NonNull
     private Cursor getStickersForAStickerPack(@NonNull Uri uri) {
-        final String identifier = uri.getLastPathSegment();
+        final StickerPack stickerPack = findPack(uri.getLastPathSegment());
         MatrixCursor cursor = new MatrixCursor(new String[]{STICKER_FILE_NAME_IN_QUERY, STICKER_FILE_EMOJI_IN_QUERY, STICKER_FILE_ACCESSIBILITY_TEXT_IN_QUERY});
-        for (StickerPack stickerPack : getStickerPackList()) {
-            if (identifier.equals(stickerPack.identifier)) {
-                for (Sticker sticker : stickerPack.getStickers()) {
-                    cursor.addRow(new Object[]{sticker.imageFileName, TextUtils.join(",", sticker.emojis), sticker.accessibilityText});
-                }
+        if (stickerPack != null) {
+            for (Sticker sticker : stickerPack.getStickers()) {
+                cursor.addRow(new Object[]{sticker.imageFileName, TextUtils.join(",", sticker.emojis), sticker.accessibilityText});
             }
         }
         cursor.setNotificationUri(Objects.requireNonNull(getContext()).getContentResolver(), uri);
@@ -244,6 +265,9 @@ public class StickerContentProvider extends ContentProvider {
         if (TextUtils.isEmpty(fileName)) {
             throw new IllegalArgumentException("file name is empty, uri: " + uri);
         }
+        if (UserPackStore.isUserPack(identifier)) {
+            return openUserFile(uri, identifier, fileName);
+        }
         //making sure the file that is trying to be fetched is in the list of stickers.
         for (StickerPack stickerPack : getStickerPackList()) {
             if (identifier.equals(stickerPack.identifier)) {
@@ -259,6 +283,20 @@ public class StickerContentProvider extends ContentProvider {
             }
         }
         return null;
+    }
+
+    @Nullable
+    private AssetFileDescriptor openUserFile(@NonNull Uri uri, @NonNull String identifier, @NonNull String fileName) {
+        final File file = getUserPackStore().getFile(identifier, fileName);
+        if (file == null) {
+            return null;
+        }
+        try {
+            return new AssetFileDescriptor(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY), 0, file.length());
+        } catch (IOException e) {
+            Log.e(Objects.requireNonNull(getContext()).getPackageName(), "IOException when opening a user sticker, uri:" + uri, e);
+            return null;
+        }
     }
 
     private AssetFileDescriptor fetchFile(@NonNull Uri uri, @NonNull AssetManager am, @NonNull String fileName, @NonNull String identifier) {

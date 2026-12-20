@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:padding="6dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.facebook.drawee.view.SimpleDraweeView
+            android:id="@+id/emote_image"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            app:actualImageScaleType="fitCenter"
+            app:failureImage="@drawable/sticker_error"
+            app:failureImageScaleType="centerInside" />
+
+        <TextView
+            android:id="@+id/emote_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/emote_added"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_gravity="top|end"
+        android:background="@drawable/emote_added_background"
+        android:contentDescription="@string/emote_added_content_description"
+        android:padding="3dp"
+        android:src="@drawable/ic_check_24"
+        android:visibility="gone"
+        app:tint="?attr/colorOnPrimary" />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/emote_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:indicatorSize="20dp"
+        app:trackThickness="3dp" />
+</FrameLayout>

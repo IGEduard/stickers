@@ -59,4 +59,69 @@
     </plurals>
     <!-- Content description of the check mark shown when a pack is already in WhatsApp -->
     <string name="pack_added_content_description" tools:ignore="MissingTranslation">Sticker pack already added to WhatsApp</string>
+    <!-- Tab with the packs that come with the app -->
+    <string name="tab_packs" tools:ignore="MissingTranslation">Packs</string>
+    <!-- Tab with the packs made by the user -->
+    <string name="tab_my_packs" tools:ignore="MissingTranslation">My packs</string>
+    <!-- Shown on the user's tab while there are no packs on it -->
+    <string name="no_user_packs" tools:ignore="MissingTranslation">You have no packs yet.\nSearch for an emote on 7TV and add it to a new pack.</string>
+    <!-- Title of the 7TV search screen and button that opens it. 7TV is a name, do not translate it -->
+    <string name="search_7tv" tools:ignore="MissingTranslation">Search 7TV</string>
+    <!-- Hint of the 7TV search box -->
+    <string name="search_emotes" tools:ignore="MissingTranslation">Search emotes</string>
+    <!-- Title of the 7TV search screen when it adds to one pack -->
+    <string name="add_emotes_to" tools:ignore="MissingTranslation">Add to %s</string>
+    <!-- Title of the dialog that asks which packs to add an emote to; the parameter is the emote -->
+    <string name="add_emote_to" tools:ignore="MissingTranslation">Add %s to</string>
+    <!-- A pack in that dialog: name, number of stickers, maximum number -->
+    <string name="pack_with_count" tools:ignore="MissingTranslation">%1$s (%2$d/%3$d)</string>
+    <!-- Button that adds the emote to the chosen packs -->
+    <string name="add" tools:ignore="MissingTranslation">Add</string>
+    <!-- Button and dialog title for making a new pack -->
+    <string name="new_pack" tools:ignore="MissingTranslation">New pack</string>
+    <!-- Hint of the pack name box -->
+    <string name="pack_name" tools:ignore="MissingTranslation">Pack name</string>
+    <!-- Button that opens the 7TV search for this pack -->
+    <string name="add_emotes" tools:ignore="MissingTranslation">Add emotes</string>
+    <!-- Menu item and dialog title -->
+    <string name="rename_pack" tools:ignore="MissingTranslation">Rename pack</string>
+    <!-- Menu item and dialog title -->
+    <string name="delete_pack" tools:ignore="MissingTranslation">Delete pack</string>
+    <!-- Asks before deleting a pack -->
+    <string name="delete_pack_message" tools:ignore="MissingTranslation">Delete \"%s\" and its stickers? If you added it to WhatsApp, remove it there too.</string>
+    <!-- Asks before removing a sticker from a pack -->
+    <string name="remove_sticker_message" tools:ignore="MissingTranslation">Remove %s from this pack?</string>
+    <!-- Button -->
+    <string name="remove" tools:ignore="MissingTranslation">Remove</string>
+    <!-- Button -->
+    <string name="delete" tools:ignore="MissingTranslation">Delete</string>
+    <!-- Shown when removing a sticker would leave a pack used in WhatsApp with too few -->
+    <string name="pack_needs_stickers" tools:ignore="MissingTranslation">This pack is in WhatsApp, which needs at least %d stickers in it. Add another one first.</string>
+    <!-- Hint under the stickers of a pack made by the user -->
+    <string name="user_pack_hint" tools:ignore="MissingTranslation">Tap to preview, hold to remove</string>
+    <!-- Shown when an emote was added -->
+    <string name="emote_added" tools:ignore="MissingTranslation">%s added</string>
+    <!-- Shown when an emote could not be downloaded or converted -->
+    <string name="emote_not_added" tools:ignore="MissingTranslation">Could not add %s. Check your connection and try again.</string>
+    <!-- Shown when the packs have no room or already have the emote -->
+    <string name="emote_not_added_full" tools:ignore="MissingTranslation">%s was not added: the pack is full or already has it</string>
+    <!-- Shown when the pack already has the emote -->
+    <string name="emote_already_in_pack" tools:ignore="MissingTranslation">%s is already in this pack</string>
+    <!-- Shown when the pack has 30 stickers -->
+    <string name="pack_full" tools:ignore="MissingTranslation">This pack is full</string>
+    <!-- Shown when a change could not be saved -->
+    <string name="pack_not_saved" tools:ignore="MissingTranslation">Could not save the pack</string>
+    <!-- Shown when 7TV cannot be reached -->
+    <string name="search_failed" tools:ignore="MissingTranslation">Could not reach 7TV. Check your internet connection.</string>
+    <!-- Shown when the 7TV search finds nothing -->
+    <string name="no_emotes_found" tools:ignore="MissingTranslation">No emotes found</string>
+    <!-- Button -->
+    <string name="retry" tools:ignore="MissingTranslation">Try again</string>
+    <!-- Content description of the check mark on an emote that is already in a pack -->
+    <string name="emote_added_content_description" tools:ignore="MissingTranslation">Already in a pack</string>
+    <!-- Shown instead of "Add to WhatsApp" while a pack has fewer than the 3 stickers WhatsApp asks for -->
+    <plurals name="add_more_emotes" tools:ignore="MissingTranslation">
+        <item quantity="one">Add %d more emote to use it in WhatsApp</item>
+        <item quantity="other">Add %d more emotes to use it in WhatsApp</item>
+    </plurals>
 </resources>

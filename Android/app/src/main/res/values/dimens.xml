@@ -9,4 +9,8 @@
     <dimen name="sticker_pack_list_item_preview_image_size">52dp</dimen>
     <dimen name="sticker_pack_list_item_tray_size">40dp</dimen>
     <dimen name="sticker_pack_list_item_preview_image_padding">4dp</dimen>
+    <!-- Room for the 7TV search button below the last pack. -->
+    <dimen name="pack_list_bottom_padding">80dp</dimen>
+    <!-- Narrowest column of the 7TV search results, in dp. -->
+    <integer name="emote_search_column_dp">88</integer>
 </resources>

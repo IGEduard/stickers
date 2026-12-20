@@ -41,6 +41,17 @@ class WhitelistCheck {
         }
     }
 
+    /** Whether at least one of the installed WhatsApp apps has the pack. */
+    static boolean isInAnyWhatsApp(@NonNull Context context, @NonNull String identifier) {
+        try {
+            final PackageManager packageManager = context.getPackageManager();
+            return isWhatsAppConsumerAppInstalled(packageManager) && isStickerPackWhitelistedInWhatsAppConsumer(context, identifier)
+                    || isWhatsAppSmbAppInstalled(packageManager) && isStickerPackWhitelistedInWhatsAppSmb(context, identifier);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     private static boolean isWhitelistedFromProvider(@NonNull Context context, @NonNull String identifier, String whatsappPackageName) {
         final PackageManager packageManager = context.getPackageManager();
         if (isPackageInstalled(whatsappPackageName, packageManager)) {

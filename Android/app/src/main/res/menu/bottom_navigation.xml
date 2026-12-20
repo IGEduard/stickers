@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/tab_packs"
+        android:icon="@drawable/ic_packs_24"
+        android:title="@string/tab_packs" />
+    <item
+        android:id="@+id/tab_my_packs"
+        android:icon="@drawable/ic_my_packs_24"
+        android:title="@string/tab_my_packs" />
+</menu>

@@ -44,7 +44,8 @@ import static com.example.samplestickerapp.StickerContentProvider.STICKER_PACK_P
 class StickerPackLoader {
 
     /**
-     * Get the list of sticker packs for the sticker content provider
+     * Get the list of bundled sticker packs from the sticker content provider. The packs made by the
+     * user are read from {@link UserPackStore}, so a problem with one of them never stops the app from opening.
      */
     @NonNull
     static ArrayList<StickerPack> fetchStickerPacks(Context context) throws IllegalStateException {
@@ -112,7 +113,9 @@ class StickerPackLoader {
             final StickerPack stickerPack = new StickerPack(identifier, name, publisher, trayImage, publisherEmail, publisherWebsite, privacyPolicyWebsite, licenseAgreementWebsite, imageDataVersion, avoidCache, animatedStickerPack);
             stickerPack.setAndroidPlayStoreLink(androidPlayStoreLink);
             stickerPack.setIosAppStoreLink(iosAppLink);
-            stickerPackList.add(stickerPack);
+            if (!UserPackStore.isUserPack(identifier)) {
+                stickerPackList.add(stickerPack);
+            }
         } while (cursor.moveToNext());
         return stickerPackList;
     }

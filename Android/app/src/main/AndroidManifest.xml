@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Searching and downloading emotes from 7TV for the user's own packs. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".StickerApplication"
         android:allowBackup="false"
@@ -29,6 +32,9 @@
                 android:name="android.support.PARENT_ACTIVITY"
                 android:value="com.example.samplestickerapp.StickerPackListActivity" />
         </activity>
+        <activity
+            android:name=".EmoteSearchActivity"
+            android:label="@string/search_7tv" />
         <activity
             android:name=".StickerPackInfoActivity"
             android:label="@string/title_activity_sticker_pack_info"

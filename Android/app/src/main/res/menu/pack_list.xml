@@ -7,4 +7,10 @@
         android:title="@string/search_packs"
         app:actionViewClass="androidx.appcompat.widget.SearchView"
         app:showAsAction="always|collapseActionView" />
+    <item
+        android:id="@+id/action_new_pack"
+        android:icon="@drawable/ic_add_24"
+        android:title="@string/new_pack"
+        app:iconTint="?attr/colorControlNormal"
+        app:showAsAction="always" />
 </menu>

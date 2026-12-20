@@ -36,7 +36,7 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
     private static final Object PAYLOAD_ADD_STATE = new Object();
 
     @NonNull
-    private final List<StickerPack> allStickerPacks;
+    private List<StickerPack> allStickerPacks;
     @NonNull
     private List<StickerPack> stickerPacks;
     @NonNull
@@ -53,7 +53,12 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
 
     @Override
     public long getItemId(int position) {
-        return allStickerPacks.indexOf(stickerPacks.get(position));
+        return stickerPacks.get(position).identifier.hashCode();
+    }
+
+    /** Replaces the packs; call {@link #filter} afterwards to show them. */
+    void setPacks(@NonNull List<StickerPack> stickerPacks) {
+        allStickerPacks = stickerPacks;
     }
 
     @NonNull
@@ -134,7 +139,8 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
             addButton.setContentDescription(context.getString(R.string.pack_added_content_description));
         } else {
             addButton.setIconResource(R.drawable.ic_add_24);
-            addButton.setEnabled(true);
+            // WhatsApp refuses packs with too few stickers; only the user's own packs can be like that.
+            addButton.setEnabled(UserPackStore.isComplete(pack));
             addButton.setOnClickListener(v -> onAddButtonClickedListener.onAddButtonClicked(pack));
             addButton.setContentDescription(context.getString(R.string.add_button_content_description));
         }
@@ -184,12 +190,13 @@ public class StickerPackListAdapter extends RecyclerView.Adapter<StickerPackList
 
             @Override
             public boolean areItemsTheSame(int oldPosition, int newPosition) {
-                return old.get(oldPosition) == result.get(newPosition);
+                return old.get(oldPosition).identifier.equals(result.get(newPosition).identifier);
             }
 
             @Override
             public boolean areContentsTheSame(int oldPosition, int newPosition) {
-                return true;
+                // A pack changed by the user is a new object.
+                return old.get(oldPosition) == result.get(newPosition);
             }
         });
         stickerPacks = result;
