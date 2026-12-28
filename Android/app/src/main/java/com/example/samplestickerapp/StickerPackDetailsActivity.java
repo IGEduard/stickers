@@ -68,7 +68,8 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
     private StickerPack stickerPack;
     private View divider;
     private SimpleDraweeView expandedStickerView;
-    private boolean columnsKnown;
+    /** Null until the number of columns is known. */
+    private StickerPreviewAdapter adapter;
     /** Whether a WhatsApp app uses the pack, in which case it must keep enough stickers. */
     private boolean inWhatsApp;
 
@@ -128,7 +129,6 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
                 recyclerView.getViewTreeObserver().removeOnGlobalLayoutListener(this);
                 // The adapter is set only once the number of columns is known, so every sticker is loaded once.
                 layoutManager.setSpanCount(Math.max(1, recyclerView.getWidth() / imageSize));
-                columnsKnown = true;
                 showStickers();
             }
         });
@@ -170,7 +170,7 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
     }
 
     private void showStickers() {
-        final StickerPreviewAdapter adapter = new StickerPreviewAdapter(getLayoutInflater(), R.drawable.sticker_error,
+        adapter = new StickerPreviewAdapter(getLayoutInflater(), R.drawable.sticker_error,
                 getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_size),
                 getResources().getDimensionPixelSize(R.dimen.sticker_pack_details_image_padding), stickerPack, expandedStickerView);
         if (isUserPack()) {
@@ -187,8 +187,10 @@ public class StickerPackDetailsActivity extends AddStickerPackActivity {
         } else if (current != stickerPack) {
             stickerPack = current;
             showPackInfo();
-            if (columnsKnown) {
-                showStickers();
+            // The same adapter is kept: a new one would scroll the grid back to the top and
+            // would not know about the sticker preview that may be open.
+            if (adapter != null) {
+                adapter.setStickerPack(stickerPack);
             }
         }
     }

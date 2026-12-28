@@ -22,13 +22,15 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.facebook.drawee.view.SimpleDraweeView;
 
+import java.util.List;
+
 public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewViewHolder> {
 
     private static final float COLLAPSED_STICKER_PREVIEW_BACKGROUND_ALPHA = 1f;
     private static final float EXPANDED_STICKER_PREVIEW_BACKGROUND_ALPHA = 0.2f;
 
     @NonNull
-    private final StickerPack stickerPack;
+    private StickerPack stickerPack;
 
     private final int cellSize;
     private final int cellPadding;
@@ -58,6 +60,21 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
         this.stickerPack = stickerPack;
         this.expandedStickerPreview = expandedStickerView;
         submitList(stickerPack.getStickers());
+    }
+
+    /** Shows the pack after it changed. Only the stickers that differ are bound again, so the grid stays where it was. */
+    void setStickerPack(@NonNull final StickerPack stickerPack) {
+        // The sticker being previewed may be the one that goes away.
+        hideExpandedStickerPreview();
+        this.stickerPack = stickerPack;
+        submitList(stickerPack.getStickers());
+    }
+
+    @Override
+    public void onCurrentListChanged(@NonNull List<Sticker> previousList, @NonNull List<Sticker> currentList) {
+        super.onCurrentListChanged(previousList, currentList);
+        // The lists are compared in the background, so a preview may have been opened since setStickerPack.
+        hideExpandedStickerPreview();
     }
 
     interface OnStickerLongClickedListener {
@@ -107,6 +124,10 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
     @Override
     public void onViewRecycled(@NonNull final StickerPreviewViewHolder stickerPreviewViewHolder) {
         super.onViewRecycled(stickerPreviewViewHolder);
+        if (stickerPreviewViewHolder.itemView == clickedStickerPreview) {
+            // The cell will show another sticker, so the preview must not touch it when it closes.
+            clickedStickerPreview = null;
+        }
         if (stickerPack.animatedStickerPack) {
             stickerPreviewViewHolder.stickerPreviewView.setImageDrawable(null);
         }
@@ -126,6 +147,8 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
     @Override
     public void onDetachedFromRecyclerView(@NonNull RecyclerView recyclerView) {
         super.onDetachedFromRecyclerView(recyclerView);
+        // The preview is not part of the grid: left open, nothing could close it once the grid is gone.
+        hideExpandedStickerPreview();
         recyclerView.removeOnScrollListener(hideExpandedViewScrollListener);
         this.recyclerView = null;
     }
@@ -141,7 +164,8 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
                 }
             };
 
-    private void positionExpandedStickerPreview(int selectedPosition) {
+    /** Returns false if the sticker is no longer on screen, in which case there is nothing to expand from. */
+    private boolean positionExpandedStickerPreview(int selectedPosition) {
         if (expandedStickerPreview != null) {
             // Calculate the view's center (x, y), then use expandedStickerPreview's height and
             // width to
@@ -158,7 +182,7 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
                             recyclerView.findViewHolderForAdapterPosition(selectedPosition);
             if (clickedViewHolder == null) {
                 hideExpandedStickerPreview();
-                return;
+                return false;
             }
             clickedStickerPreview = clickedViewHolder.itemView;
             final float clickedViewCenterX =
@@ -195,10 +219,12 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
             expandedStickerPreview.setX(expandedViewLeftX);
             expandedStickerPreview.setY(expandedViewTopY);
         }
+        return true;
     }
 
     private void expandPreview(int position, View clickedStickerPreview) {
-        if (position == RecyclerView.NO_POSITION) {
+        // A cell can still be tapped while it is being removed, or after the grid let go of the adapter.
+        if (position == RecyclerView.NO_POSITION || recyclerView == null) {
             return;
         }
         if (isStickerPreviewExpanded()) {
@@ -208,7 +234,10 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
 
         this.clickedStickerPreview = clickedStickerPreview;
         if (expandedStickerPreview != null) {
-            positionExpandedStickerPreview(position);
+            if (!positionExpandedStickerPreview(position)) {
+                this.clickedStickerPreview = null;
+                return;
+            }
 
             final Sticker sticker = getItem(position);
             if (stickerPack.animatedStickerPack) {
@@ -227,12 +256,18 @@ public class StickerPreviewAdapter extends ListAdapter<Sticker, StickerPreviewVi
 
     public void hideExpandedStickerPreview() {
         if (isStickerPreviewExpanded() && expandedStickerPreview != null) {
-            clickedStickerPreview.setVisibility(View.VISIBLE);
+            // The cell may have been recycled and the grid detached since the preview was opened.
+            if (clickedStickerPreview != null) {
+                clickedStickerPreview.setVisibility(View.VISIBLE);
+                clickedStickerPreview = null;
+            }
             expandedStickerPreview.setVisibility(View.INVISIBLE);
             if (stickerPack.animatedStickerPack) {
                 expandedStickerPreview.setImageDrawable(null);
             }
-            recyclerView.setAlpha(COLLAPSED_STICKER_PREVIEW_BACKGROUND_ALPHA);
+            if (recyclerView != null) {
+                recyclerView.setAlpha(COLLAPSED_STICKER_PREVIEW_BACKGROUND_ALPHA);
+            }
         }
     }
 
