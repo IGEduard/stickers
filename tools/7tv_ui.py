@@ -118,24 +118,27 @@ class App:
                           "emojis": e.emojis or tv.guess_emojis(e.name)})
         return {"items": self.plan(items), "errors": errors + failed}
 
-    def from_items(self, items: list[dict]) -> list[tv.Emote]:
+    def from_items(self, items: list[dict], contents: dict) -> list[tv.Emote]:
         """The emotes as edited in the page."""
+        names = tv.pack_names(contents)
         emotes = []
         for item in items:
+            # A page opened before the code changed may still name a family the old way ("LoL").
+            pack = tv.to_base(str(item["pack"]), names)
             known = self.emotes.get(item["id"])
             if known is None:  # the server was restarted since the links were checked
-                known = tv.resolve(tv.Request(item["pack"], "emote", item["id"], [], None, item["id"]))[0]
+                known = tv.resolve(tv.Request(pack, "emote", item["id"], [], None, item["id"]))[0]
                 self.emotes[known.id] = known
             name = str(item["name"]).strip() or known.name
             emojis = [str(x) for x in item.get("emojis") or []][:tv.MAX_EMOJIS]
-            emotes.append(dataclasses.replace(known, pack=item["pack"], name=name, emojis=emojis,
+            emotes.append(dataclasses.replace(known, pack=pack, name=name, emojis=emojis,
                                               custom_name=known.custom_name or name != known.name))
         return emotes
 
     def plan(self, items: list[dict]) -> list[dict]:
         """Adds to every item its status and target pack, from what 7TV says is animated."""
         contents, _ = tv.load_contents(self.assets)
-        emotes = self.from_items(items)
+        emotes = self.from_items(items, contents)
         new, already = tv.split_existing(emotes, contents)
         placements, skipped = tv.plan([(e, {"animated": e.animated}) for e in new], contents)
         status = {}
@@ -181,7 +184,7 @@ class App:
 
         try:
             contents, _ = tv.load_contents(self.assets)
-            new, _ = tv.split_existing(self.from_items(items), contents)
+            new, _ = tv.split_existing(self.from_items(items, contents), contents)
             converted = tv.convert_all(new, self.jobs, 16, True, progress)
             with self.write_lock:
                 contents, newline = tv.load_contents(self.assets)

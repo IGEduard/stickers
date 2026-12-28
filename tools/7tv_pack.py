@@ -65,6 +65,9 @@ TRAY_FILE = "tray_image.png"
 FALLBACK_EMOJI = "😀"
 # The old mixed pack is called just "Animated", with nothing after the prefix.
 MIX_IDENTIFIER, MIX_BASE = "Animated", "Mix"
+# Packs whose identifier was not made from their family's name: identifier -> base name.
+# They can't be renamed: WhatsApp knows a pack that people already added by its identifier.
+FAMILY_ALIASES = {"Animated_LoL": "LeagueOfLegends"}
 
 # 7TV ids: 26-char ULIDs (current) or 24-char hex ObjectIds (old emotes).
 ID_PATTERN = r"(?:[0-9A-HJKMNP-TV-Z]{26}|[0-9a-f]{24})"
@@ -138,6 +141,9 @@ def pack_base(identifier: str) -> str:
     """Static_Cats_2 -> "Cats": the name shared by a pack's static, animated and numbered versions."""
     if identifier == MIX_IDENTIFIER:
         return MIX_BASE
+    alias = FAMILY_ALIASES.get(re.sub(r"_\d+$", "", identifier))
+    if alias:
+        return alias
     for prefix in (STATIC_PREFIX, ANIMATED_PREFIX):
         if identifier.startswith(prefix):
             identifier = identifier[len(prefix):]
@@ -146,8 +152,14 @@ def pack_base(identifier: str) -> str:
 
 
 def pack_family(base: str, animated: bool) -> list[str]:
-    """Identifiers to fill in order: <prefix><base>, then <prefix><base>_2, _3, ..."""
+    """Identifiers to fill in order: <prefix><base>, then <prefix><base>_2, _3, ...
+    A family with an aliased pack goes on from that one: Animated_LoL, then Animated_LoL_2."""
     prefix = ANIMATED_PREFIX if animated else STATIC_PREFIX
+    # A caller may still hold the name an aliased pack had on its own ("LoL"): same family.
+    base = next((b for i, b in FAMILY_ALIASES.items() if i in (STATIC_PREFIX + base, ANIMATED_PREFIX + base)), base)
+    alias = next((i for i, b in FAMILY_ALIASES.items() if b == base and i.startswith(prefix)), None)
+    if alias:
+        return [alias] + [f"{alias}_{i}" for i in range(2, 100)]
     first = MIX_IDENTIFIER if animated and base == MIX_BASE else f"{prefix}{base}"
     return [first] + [f"{prefix}{base}_{i}" for i in range(2, 100)]
 
@@ -158,6 +170,10 @@ def pack_names(contents: dict) -> dict[str, str]:
     for p in contents["sticker_packs"]:
         base = pack_base(p["identifier"])
         for name in (base, p["identifier"], p["name"]):
+            names.setdefault(name.replace("_", " ").lower(), base)
+    # "LoL" and "Animated LoL" mean the family too, or new stickers would start a second one.
+    for identifier, base in FAMILY_ALIASES.items():
+        for name in (identifier, re.sub(r"^(Static|Animated)_", "", identifier)):
             names.setdefault(name.replace("_", " ").lower(), base)
     return names
 
@@ -514,13 +530,20 @@ def convert_job(data: bytes, margin: int, crop: bool) -> dict:
         frames, durations = trim_duration(frames, durations)
         animated = len(frames) > 1
     frames = fit(frames, margin, crop)
+    still, note = frames[0], ""
     if animated:
         webp, quality, step, count = encode_animated(frames, durations)
         info = f"animat  {count:>3} cadre  {sum(durations) / 1000:.1f}s  q={quality}" + (f"  (1 din {step} cadre)" if step > 1 else "")
-    else:
-        webp, quality = encode_static(frames[0])
-        info = f"static  q={quality}"
-    return {"webp": webp, "tray": make_tray(frames[0]), "animated": animated, "info": info,
+        if len(webp_frame_durations(webp)) < 2:
+            # The encoder merges frames that come out the same. With one frame left, the app
+            # refuses the file in an animated pack, so it becomes a static sticker.
+            animated = False
+            still = next((f for f in frames if f.getchannel("A").getbbox()), frames[0])
+            note = "  (cadre identice după codare)"
+    if not animated:
+        webp, quality = encode_static(still)
+        info = f"static  q={quality}{note}"
+    return {"webp": webp, "tray": make_tray(still), "animated": animated, "info": info,
             "seconds": time.perf_counter() - t0}
 
 
@@ -628,6 +651,18 @@ def save_contents(assets: Path, contents: dict, newline: str) -> None:
 
 def bump_version(version: str) -> str:
     return str(int(version) + 1) if str(version).isdigit() else f"{version}.1"
+
+
+def bump_pack(assets: Path, identifier: str) -> str:
+    """Raises the pack's image_data_version, so WhatsApp loads its files again. Returns "1 -> 2"."""
+    contents, newline = load_contents(assets)
+    pack = next((p for p in contents["sticker_packs"] if p["identifier"] == identifier), None)
+    if pack is None:
+        raise ValueError(f"pachetul {identifier} nu mai e în contents.json")
+    old = pack.get("image_data_version", "1")
+    pack["image_data_version"] = bump_version(old)
+    save_contents(assets, contents, newline)
+    return f"{old} -> {pack['image_data_version']}"
 
 
 # Display names that a plain "underscores to spaces" rule would get wrong.
@@ -884,11 +919,16 @@ def validate(assets: Path, only: set[str] | None = None) -> tuple[list[str], lis
     if len(packs) > MAX_PACKS_PER_APP:
         warnings.append(f"{len(packs)} pachete; README-ul WhatsApp recomandă maxim {MAX_PACKS_PER_APP} pe aplicație")
     seen = set()
+    named: dict[tuple[bool, str], str] = {}  # (animated, shown name) -> first pack with it
     for p in packs:
         pid = p.get("identifier", "")
         if pid in seen:
             errors.append(f"{pid}: identifier duplicat")
         seen.add(pid)
+        # WhatsApp accepts it, but nobody could tell the two packs apart in its list.
+        shown = (bool(p.get("animated_sticker_pack")), (p.get("name") or "").strip().lower())
+        if shown[1] and named.setdefault(shown, pid) != pid:
+            errors.append(f"{pid}: același nume ca {named[shown]} ({p['name']})")
         if only is not None and pid not in only:
             continue
         err = lambda m: errors.append(f"{pid}: {m}")
@@ -1113,6 +1153,7 @@ def cmd_optimize(args) -> int:
     jobs = max(1, min(args.jobs, len(todo)))
     log(f"Recomprim {len(todo)} stickere pe {jobs} procese...")
     totals = {False: [0, 0, 0], True: [0, 0, 0]}  # animated -> [before, after, changed]
+    bumped: dict[str, str] = {}  # pack -> "old -> new" image_data_version
     with cf.ProcessPoolExecutor(jobs) as pool:
         futures = {pool.submit(optimize_job, path.read_bytes(), animated): (pid, path, animated)
                    for pid, path, animated in todo}
@@ -1132,6 +1173,10 @@ def cmd_optimize(args) -> int:
                 continue
             t[2] += 1
             if not args.dry_run:
+                if pid not in bumped:
+                    # WhatsApp keeps its copy of a pack until the version changes. Raised before the
+                    # pack's first file is replaced, so a run stopped halfway is covered too.
+                    bumped[pid] = bump_pack(assets, pid)
                 path.write_bytes(r["webp"])
             frames = "  (1 din 2 cadre)" if r["step"] > 1 else ""
             log(f"  [{i}/{len(futures)}] {name:<44} {r['old'] // 1024:>4} -> {r['new'] // 1024:>4} KB"
@@ -1153,6 +1198,10 @@ def cmd_optimize(args) -> int:
         for err in errors:
             log(f"  EROARE validare: {err}")
         log(f"Validare: {len(errors)} erori.")
+        if bumped:
+            log(f"image_data_version crescut la {len(bumped)} pachete, ca WhatsApp să le reîncarce:")
+            for pid in sorted(bumped, key=str.lower):
+                log(f"    {pid:<32} {bumped[pid]}")
     log(f"Gata în {time.perf_counter() - t0:.1f}s.")
     return 0
 

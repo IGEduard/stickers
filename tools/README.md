@@ -75,12 +75,16 @@ https://7tv.app/emotes/...
 ```
 
 - `[Cats]` e pachetul. Emote-urile statice merg în `Static_Cats`, cele animate în `Animated_Cats`.
-  Tool-ul decide singur ce e static și ce e animat.
+  Tool-ul decide singur ce e static și ce e animat. O animație ale cărei cadre ies identice după
+  conversie devine sticker static.
 - Un pachet existent poate fi scris oricum: `[cats]`, `[Animated Cats]` sau `animated cats`, fără
   paranteze. Un pachet nou are nevoie de paranteze sau de `animated`/`static` în față.
 - Dacă pachetul există, emote-urile se adaugă la final și `image_data_version` crește automat,
   ca WhatsApp să reîncarce pachetul.
 - Dacă pachetul are 30 de stickere, continuă în `Static_Cats_2`, `Static_Cats_3` etc.
+- League of Legends are două nume vechi, care nu mai pot fi schimbate: `Static_LeagueOfLegends` și
+  `Animated_LoL`. Țin de același pachet: `[League of Legends]` și `[LoL]` ajung amândouă în ele
+  (`FAMILY_ALIASES` în `7tv_pack.py`).
 - Un pachet nou se creează doar cu minim 3 stickere (cerință WhatsApp). Iconița pachetului
   (`tray_image.png`, 96×96) se face din primul sticker.
 - După link poți pune până la 3 emoji. Dacă nu pui, tool-ul le ghicește din numele emote-ului
@@ -152,4 +156,6 @@ de mai sus.
 - Animațiile mai rapide de ~33 cadre/s păstrează 1 din 2 cadre, ca la conversie.
 - Un fișier se înlocuiește doar dacă iese cu cel puțin 10% mai mic. Altfel rămâne neatins.
 - La final validează pachetele. Originalele rămân în istoricul git.
-- `image_data_version` nu se schimbă: cine are deja pachetul în WhatsApp îl păstrează așa cum e.
+- `image_data_version` crește o dată la fiecare pachet în care s-a înlocuit cel puțin un fișier, ca
+  WhatsApp să reîncarce pachetul la cine îl are deja. La final scrie care pachete sunt. Cu
+  `--dry-run` nu se schimbă nimic.
