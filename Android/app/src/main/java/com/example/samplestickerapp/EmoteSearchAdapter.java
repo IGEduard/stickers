@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.facebook.drawee.backends.pipeline.Fresco;
@@ -114,5 +115,86 @@ final class EmoteSearchAdapter extends RecyclerView.Adapter<EmoteSearchAdapter.E
     @Override
     public int getItemCount() {
         return emotes.size();
+    }
+
+    /**
+     * The row that follows the emotes when the next page could not be loaded: what went wrong and a
+     * button that tries again. It is a row of the list, not something drawn over it, so it hides no
+     * emote and stays above the keyboard and the navigation bar the same way the emotes do.
+     */
+    static final class RetryRowAdapter extends RecyclerView.Adapter<RetryRowAdapter.RowViewHolder> {
+        /** Rebinds the row where it is, instead of fading to a new one. */
+        private static final Object PAYLOAD_CHANGED = new Object();
+
+        static final class RowViewHolder extends RecyclerView.ViewHolder {
+            final View contentView;
+            final TextView messageView;
+            final View progressView;
+
+            RowViewHolder(View itemView, View contentView, TextView messageView, View progressView) {
+                super(itemView);
+                this.contentView = contentView;
+                this.messageView = messageView;
+                this.progressView = progressView;
+            }
+        }
+
+        private final Runnable onRetry;
+        private boolean shown;
+        private boolean loading;
+        @StringRes
+        private int message;
+
+        RetryRowAdapter(@NonNull Runnable onRetry) {
+            this.onRetry = onRetry;
+        }
+
+        void showFailure(@StringRes int message) {
+            this.message = message;
+            loading = false;
+            if (shown) {
+                notifyItemChanged(0, PAYLOAD_CHANGED);
+            } else {
+                shown = true;
+                notifyItemInserted(0);
+            }
+        }
+
+        /** The row keeps its place while the page is asked for again, so the list does not jump. */
+        void showLoading() {
+            if (shown) {
+                loading = true;
+                notifyItemChanged(0, PAYLOAD_CHANGED);
+            }
+        }
+
+        void hide() {
+            if (shown) {
+                shown = false;
+                notifyItemRemoved(0);
+            }
+        }
+
+        @NonNull
+        @Override
+        public RowViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            final View row = LayoutInflater.from(parent.getContext()).inflate(R.layout.emote_search_retry_row, parent, false);
+            row.findViewById(R.id.retry_row_button).setOnClickListener(v -> onRetry.run());
+            return new RowViewHolder(row, row.findViewById(R.id.retry_row_content),
+                    row.findViewById(R.id.retry_row_message), row.findViewById(R.id.retry_row_progress));
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull RowViewHolder holder, int position) {
+            holder.messageView.setText(message);
+            // Hidden but still there while loading, so the row keeps its height.
+            holder.contentView.setVisibility(loading ? View.INVISIBLE : View.VISIBLE);
+            holder.progressView.setVisibility(loading ? View.VISIBLE : View.GONE);
+        }
+
+        @Override
+        public int getItemCount() {
+            return shown ? 1 : 0;
+        }
     }
 }

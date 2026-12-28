@@ -38,6 +38,16 @@ final class UserPackStore {
     static final String TRAY_FILE = "tray_image.png";
     private static final String DEFAULT_EMOJI = "😀";
 
+    /**
+     * The pack was deleted in the meantime. It has a type of its own because a file that cannot be
+     * written is a FileNotFoundException too.
+     */
+    static final class PackGoneException extends FileNotFoundException {
+        PackGoneException(String message) {
+            super(message);
+        }
+    }
+
     private static UserPackStore instance;
 
     private final File folder;
@@ -173,7 +183,7 @@ final class UserPackStore {
     private StickerPack require(String identifier) throws IOException {
         final StickerPack pack = getPack(identifier);
         if (pack == null) {
-            throw new FileNotFoundException("the pack no longer exists: " + identifier);
+            throw new PackGoneException("the pack no longer exists: " + identifier);
         }
         return pack;
     }

@@ -57,6 +57,20 @@ final class SevenTvApi {
         }
     }
 
+    /**
+     * 7TV was reached, but it answered with an error or with something that cannot be used. Any other
+     * IOException from this class means the connection failed.
+     */
+    static final class ServerException extends IOException {
+        ServerException(String message) {
+            super(message);
+        }
+
+        ServerException(String message, Throwable cause) {
+            super(message, cause);
+        }
+    }
+
     /** Most used emotes first; an empty query lists the most used ones overall. Pages start at 1. */
     @NonNull
     static Page search(@NonNull String query, int page) throws IOException {
@@ -66,7 +80,8 @@ final class SevenTvApi {
             final byte[] response = send(API_URL, request.toString().getBytes(StandardCharsets.UTF_8));
             return parsePage(new String(response, StandardCharsets.UTF_8), page);
         } catch (JSONException e) {
-            throw new IOException("unexpected answer from 7TV", e);
+            // Also how a search that 7TV refuses arrives: status 200 with "data": null and "errors".
+            throw new ServerException("unexpected answer from 7TV", e);
         }
     }
 
@@ -106,7 +121,7 @@ final class SevenTvApi {
                 }
             }
             if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
-                throw new IOException("7TV answered " + connection.getResponseCode());
+                throw new ServerException("7TV answered " + connection.getResponseCode());
             }
             try (InputStream in = connection.getInputStream()) {
                 final ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -115,7 +130,7 @@ final class SevenTvApi {
                 while ((read = in.read(buffer)) != -1) {
                     out.write(buffer, 0, read);
                     if (out.size() > MAX_DOWNLOAD_BYTES) {
-                        throw new IOException("the answer from 7TV is too big");
+                        throw new ServerException("the answer from 7TV is too big");
                     }
                 }
                 return out.toByteArray();

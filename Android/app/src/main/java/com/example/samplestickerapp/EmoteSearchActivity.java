@@ -10,11 +10,13 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.appcompat.widget.SearchView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.ConcatAdapter;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -40,6 +42,8 @@ public class EmoteSearchActivity extends BaseActivity {
     private static final long TYPING_DELAY_MS = 400;
     /** The next page is loaded when fewer rows than this are left below the screen. */
     private static final int ROWS_AHEAD = 4;
+    /** How many pages in a row may bring nothing to show before the search stops asking for more. */
+    private static final int MAX_EMPTY_PAGES = 5;
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -51,6 +55,8 @@ public class EmoteSearchActivity extends BaseActivity {
     private String packIdentifier;
     private List<StickerPack> packs = Collections.emptyList();
     private EmoteSearchAdapter adapter;
+    private EmoteSearchAdapter.RetryRowAdapter retryRow;
+    private RecyclerView list;
     private GridLayoutManager layoutManager;
     private View progressView;
     private TextView messageView;
@@ -60,6 +66,10 @@ public class EmoteSearchActivity extends BaseActivity {
     private int nextPage;
     private boolean hasMore;
     private boolean loading;
+    /** The last page asked for did not arrive. Nothing more is loaded until the user asks for it. */
+    private boolean pageFailed;
+    /** Pages in a row that had nothing new to show. */
+    private int emptyPages;
     /** Changes with every new search, so that late answers to older ones are ignored. */
     private int searchNumber;
 
@@ -83,18 +93,26 @@ public class EmoteSearchActivity extends BaseActivity {
         retryButton = findViewById(R.id.search_retry);
         retryButton.setOnClickListener(v -> startSearch());
 
-        final RecyclerView list = findViewById(R.id.emote_list);
+        list = findViewById(R.id.emote_list);
         applyInsets(list);
         adapter = new EmoteSearchAdapter(this::onEmoteClicked, this::isAdded);
+        retryRow = new EmoteSearchAdapter.RetryRowAdapter(this::retryPage);
         final int columns = getResources().getConfiguration().screenWidthDp / getResources().getInteger(R.integer.emote_search_column_dp);
         layoutManager = new GridLayoutManager(this, Math.max(3, columns));
+        layoutManager.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
+            @Override
+            public int getSpanSize(int position) {
+                // The row that offers to try again comes after the emotes and is as wide as the list.
+                return position < adapter.getItemCount() ? 1 : layoutManager.getSpanCount();
+            }
+        });
         list.setLayoutManager(layoutManager);
-        list.setAdapter(adapter);
+        list.setAdapter(new ConcatAdapter(adapter, retryRow));
         list.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 final int ahead = adapter.getItemCount() - 1 - layoutManager.findLastVisibleItemPosition();
-                if (hasMore && !loading && ahead < ROWS_AHEAD * layoutManager.getSpanCount()) {
+                if (hasMore && !loading && !pageFailed && ahead < ROWS_AHEAD * layoutManager.getSpanCount()) {
                     loadNextPage();
                 }
             }
@@ -184,15 +202,27 @@ public class EmoteSearchActivity extends BaseActivity {
         handler.removeCallbacks(startSearch);
         searchNumber++;
         adapter.clear();
+        retryRow.hide();
         nextPage = 1;
         hasMore = false;
+        pageFailed = false;
+        emptyPages = 0;
         loadNextPage();
+    }
+
+    /** The button of the row under the emotes. */
+    private void retryPage() {
+        if (pageFailed && !loading) {
+            pageFailed = false;
+            retryRow.showLoading();
+            loadNextPage();
+        }
     }
 
     private void loadNextPage() {
         loading = true;
-        final boolean firstPage = nextPage == 1;
-        progressView.setVisibility(firstPage ? View.VISIBLE : View.GONE);
+        // Not only for the first page: the pages so far may have had nothing to show.
+        progressView.setVisibility(adapter.getItemCount() == 0 ? View.VISIBLE : View.GONE);
         messageView.setVisibility(View.GONE);
         retryButton.setVisibility(View.GONE);
         final int number = searchNumber;
@@ -200,37 +230,62 @@ public class EmoteSearchActivity extends BaseActivity {
         final String searched = query;
         executor.execute(() -> {
             SevenTvApi.Page result = null;
+            int error = R.string.search_failed;
             try {
                 result = SevenTvApi.search(searched, page);
+            } catch (SevenTvApi.ServerException e) {
+                Log.e(TAG, "7TV could not answer the search", e);
+                error = R.string.search_failed_server;
             } catch (IOException e) {
                 Log.e(TAG, "search failed", e);
             }
             final SevenTvApi.Page answer = result;
+            final int message = error;
             handler.post(() -> {
                 if (number == searchNumber && !isDestroyed()) {
-                    showPage(answer, firstPage);
+                    showPage(answer, message);
                 }
             });
         });
     }
 
-    private void showPage(@Nullable SevenTvApi.Page page, boolean firstPage) {
+    /** error says why there is no page; it is not used when there is one. */
+    private void showPage(@Nullable SevenTvApi.Page page, @StringRes int error) {
         loading = false;
         progressView.setVisibility(View.GONE);
         if (page == null) {
-            if (firstPage) {
-                messageView.setText(R.string.search_failed);
+            // Not tried again on its own: without a connection every scroll would fail the same way.
+            pageFailed = true;
+            if (adapter.getItemCount() == 0) {
+                messageView.setText(error);
                 messageView.setVisibility(View.VISIBLE);
                 retryButton.setVisibility(View.VISIBLE);
             } else {
-                // Scrolling again retries.
-                Toast.makeText(this, R.string.search_failed, Toast.LENGTH_SHORT).show();
+                // At the end of the list the new row would be just below the screen, where it is not seen.
+                final boolean atEnd = !list.canScrollVertically(1);
+                retryRow.showFailure(error);
+                if (atEnd) {
+                    list.scrollToPosition(adapter.getItemCount());
+                }
             }
             return;
         }
         nextPage++;
         hasMore = page.hasMore;
+        retryRow.hide();
+        final int shown = adapter.getItemCount();
         adapter.append(page.emotes);
+        if (adapter.getItemCount() > shown) {
+            emptyPages = 0;
+        } else if (hasMore) {
+            // Every emote on the page was hidden or already shown. Nothing moved on the screen, so no
+            // scroll is going to ask for the next page: ask now, but not forever.
+            if (++emptyPages <= MAX_EMPTY_PAGES) {
+                loadNextPage();
+                return;
+            }
+            hasMore = false;
+        }
         if (adapter.getItemCount() == 0) {
             messageView.setText(R.string.no_emotes_found);
             messageView.setVisibility(View.VISIBLE);
@@ -250,18 +305,30 @@ public class EmoteSearchActivity extends BaseActivity {
             finish();
         } else if (UserPackStore.contains(pack, emote.id)) {
             Toast.makeText(this, getString(R.string.emote_already_in_pack, emote.name), Toast.LENGTH_SHORT).show();
-        } else if (UserPackStore.isFull(pack)) {
+        } else if (!hasRoom(pack)) {
             Toast.makeText(this, R.string.pack_full, Toast.LENGTH_SHORT).show();
         } else {
             EmoteImporter.add(this, emote, Collections.singletonList(packIdentifier));
         }
     }
 
+    /**
+     * Emotes that are still being added take room too. Without them, quick taps would send more
+     * emotes to a pack than it can hold.
+     */
+    private static boolean hasRoom(StickerPack pack) {
+        return stickersWithPending(pack) < StickerPackValidator.STICKER_SIZE_MAX;
+    }
+
+    private static int stickersWithPending(StickerPack pack) {
+        return pack.getStickers().size() + EmoteImporter.pendingFor(pack);
+    }
+
     /** Offers the packs that have room and don't have the emote yet. */
     private void choosePacks(SevenTvApi.Emote emote) {
         final List<StickerPack> available = new ArrayList<>();
         for (StickerPack pack : store.getPacks()) {
-            if (!UserPackStore.isFull(pack) && !UserPackStore.contains(pack, emote.id)) {
+            if (hasRoom(pack) && !UserPackStore.contains(pack, emote.id)) {
                 available.add(pack);
             }
         }
@@ -272,7 +339,7 @@ public class EmoteSearchActivity extends BaseActivity {
         final String[] labels = new String[available.size()];
         for (int i = 0; i < labels.length; i++) {
             final StickerPack pack = available.get(i);
-            labels[i] = getString(R.string.pack_with_count, pack.name, pack.getStickers().size(), StickerPackValidator.STICKER_SIZE_MAX);
+            labels[i] = getString(R.string.pack_with_count, pack.name, stickersWithPending(pack), StickerPackValidator.STICKER_SIZE_MAX);
         }
         final boolean[] checked = new boolean[labels.length];
         checked[0] = labels.length == 1;

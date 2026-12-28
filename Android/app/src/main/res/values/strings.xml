@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- This is the app's name, translators please do not translate and put in the same text as English version. Developers can consider putting in their own translation, this string must be changed before publishing -->
-    <string name="app_name">Emotes Stickers</string>
+    <string name="app_name" translatable="false">Emotes Stickers</string>
     <!-- Content description for the sticker pack tray image -->
     <string name="tray_image_content_description">Sticker Pack Tray Image</string>
     <!-- the title of info button in the menu that takes the user to more information about that pack showing publisher website and so on -->
@@ -74,7 +74,7 @@
     <!-- Title of the dialog that asks which packs to add an emote to; the parameter is the emote -->
     <string name="add_emote_to" tools:ignore="MissingTranslation">Add %s to</string>
     <!-- A pack in that dialog: name, number of stickers, maximum number -->
-    <string name="pack_with_count" tools:ignore="MissingTranslation">%1$s (%2$d/%3$d)</string>
+    <string name="pack_with_count" translatable="false">%1$s (%2$d/%3$d)</string>
     <!-- Button that adds the emote to the chosen packs -->
     <string name="add" tools:ignore="MissingTranslation">Add</string>
     <!-- Button and dialog title for making a new pack -->
@@ -101,8 +101,14 @@
     <string name="user_pack_hint" tools:ignore="MissingTranslation">Tap to preview, hold to remove</string>
     <!-- Shown when an emote was added -->
     <string name="emote_added" tools:ignore="MissingTranslation">%s added</string>
-    <!-- Shown when an emote could not be downloaded or converted -->
+    <!-- Shown when an emote could not be downloaded because there is no connection; the parameter is the emote -->
     <string name="emote_not_added" tools:ignore="MissingTranslation">Could not add %s. Check your connection and try again.</string>
+    <!-- Shown when 7TV answered with an error instead of the emote; the parameter is the emote. 7TV is a name, do not translate it -->
+    <string name="emote_not_added_server" tools:ignore="MissingTranslation">Could not add %s. 7TV did not send this emote, try again later.</string>
+    <!-- Shown when the downloaded emote is not a usable image or cannot be made small enough for WhatsApp; the parameter is the emote -->
+    <string name="emote_not_converted" tools:ignore="MissingTranslation">Could not add %s. This emote cannot be turned into a WhatsApp sticker.</string>
+    <!-- Shown when the pack was deleted while the emote was being added; the parameter is the emote -->
+    <string name="emote_not_added_pack_deleted" tools:ignore="MissingTranslation">%s was not added: the pack no longer exists</string>
     <!-- Shown when the packs have no room or already have the emote -->
     <string name="emote_not_added_full" tools:ignore="MissingTranslation">%s was not added: the pack is full or already has it</string>
     <!-- Shown when the pack already has the emote -->
@@ -113,6 +119,8 @@
     <string name="pack_not_saved" tools:ignore="MissingTranslation">Could not save the pack</string>
     <!-- Shown when 7TV cannot be reached -->
     <string name="search_failed" tools:ignore="MissingTranslation">Could not reach 7TV. Check your internet connection.</string>
+    <!-- Shown when 7TV was reached but answered the search with an error. 7TV is a name, do not translate it -->
+    <string name="search_failed_server" tools:ignore="MissingTranslation">7TV could not answer right now. Try again in a moment.</string>
     <!-- Shown when the 7TV search finds nothing -->
     <string name="no_emotes_found" tools:ignore="MissingTranslation">No emotes found</string>
     <!-- Button -->
