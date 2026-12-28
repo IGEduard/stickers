@@ -126,6 +126,11 @@ public class StickerContentProvider extends ContentProvider {
     @Nullable
     @Override
     public AssetFileDescriptor openAssetFile(@NonNull Uri uri, @NonNull String mode) {
+        // The manifest only has a read permission, and for a mode with a 'w' the system checks the
+        // write permission instead: without this, any app could get the same file that way.
+        if (mode != null && mode.indexOf('w') != -1) {
+            throw new SecurityException("the sticker provider is read-only, uri: " + uri);
+        }
         final int matchCode = MATCHER.match(uri);
         if (matchCode == STICKERS_ASSET_CODE || matchCode == STICKER_PACK_TRAY_ICON_CODE) {
             return getImageAsset(uri);
