@@ -25,7 +25,10 @@ import com.facebook.imagepipeline.request.ImageRequestBuilder;
  * their first frame; {@link AnimatedStickerDrawable} is the one that plays them.
  */
 final class StickerImageLoader {
-    /** Without this, Fresco renders the first frame of an animation on the UI thread. */
+    /**
+     * Stickers shown through Fresco are always still. Without this an animated sticker would go to
+     * Fresco's animation player, which is set up for the 7TV search only (StickerApplication).
+     */
     private static final ImageDecodeOptions STATIC_IMAGE = ImageDecodeOptions.newBuilder().setForceStaticImage(true).build();
 
     private StickerImageLoader() {
